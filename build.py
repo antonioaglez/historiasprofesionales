@@ -328,6 +328,15 @@ def site_url():
     return (u.rstrip("/") + "/") if u else ""
 
 
+def short_desc(t, n=158):
+    t = re.sub(r"\s+", " ", t).strip()
+    if len(t) <= n:
+        return t
+    cut = t[:n - 1]
+    cut = cut[:cut.rfind(" ")] if " " in cut else cut
+    return cut.rstrip(" ,.;:") + "…"
+
+
 def abs_url(path):
     s = site_url()
     return s + path if s else ""
@@ -692,9 +701,9 @@ def podcast_ld(show):
 
 def episode_ld(e, show):
     ld = {"@context": "https://schema.org", "@type": "PodcastEpisode",
-          "name": e["title"], "episodeNumber": e["num"], "description": e["meta_desc"],
+          "name": e["title"], "episodeNumber": e["num"], "description": e.get("long_desc") or e["meta_desc"],
           "partOfSeries": {"@type": "PodcastSeries", "name": CFG["site_name"], "url": site_url() or None},
-          "image": e["image"], "inLanguage": "es",
+          "image": e["image"] if e["image"].startswith("http") or not site_url() else abs_url(e["image"]), "inLanguage": "es",
           "author": {"@type": "Person", "name": CFG["host_full"]},
           "actor": [{"@type": "Person", "name": e["guest"], "jobTitle": e["role"]}]}
     if e["date"]:
@@ -704,7 +713,7 @@ def episode_ld(e, show):
     if e["audio"]:
         ld["associatedMedia"] = {"@type": "MediaObject", "contentUrl": e["audio"]}
     if e["youtube"]:
-        ld["video"] = {"@type": "VideoObject", "name": e["title"], "description": e["meta_desc"],
+        ld["video"] = {"@type": "VideoObject", "name": e["title"], "description": e.get("long_desc") or e["meta_desc"],
                        "thumbnailUrl": yt_thumb(e["youtube"]), "embedUrl": f"https://www.youtube.com/embed/{e['youtube']}",
                        "uploadDate": e["date"].strftime("%Y-%m-%d") if e["date"] else None}
     if site_url():
@@ -733,7 +742,7 @@ def build_index(show, eps):
 <section class="hero" id="inicio">
   <div class="wrap hero-in">
     <div class="hero-text">
-      <h1>Último episodio</h1>
+      <h1><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Historias Profesionales, pódcast de entrevistas sobre profesiones. </span>Último episodio</h1>
       <p class="hero-guest"><span class="hero-num">{esc(num_label)}</span> <a href="episodios/{latest['slug']}/index.html">{esc(latest['guest'])}</a></p>
       <p class="hero-role">{esc(latest['role'])} · {esc(fecha(latest['date']))}</p>
     </div>
@@ -821,7 +830,7 @@ def build_episode(e, eps, show):
     <div class="ep-top">
       <div class="ep-info">
         <p class="eyebrow">Episodio #{e['num']}</p>
-        <h1 class="ep-h1">{esc(e['guest'])}</h1>
+        <h1 class="ep-h1">{esc(e['guest'])}<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, {esc(role_base(e['role']) or e['role'])}</span></h1>
         <p class="hero-role">{esc(e['role'])}</p>
         <p class="muted small">{esc(meta)}</p>
         <p class="plats-label">Escúchalo o míralo en</p>
@@ -1146,8 +1155,11 @@ def main():
         e["transcript_paras"] = paras
         e["topics"] = topics_from(e["desc_html"])
         role = role_base(e["role"])
-        e["meta_desc"] = (f"{e['guest']} ({role}) cuenta su trayectoria en el episodio #{e['num']} de Historias Profesionales. "
+        e["long_desc"] = (f"{e['guest']} ({role}) cuenta su trayectoria en el episodio #{e['num']} de Historias Profesionales. "
                           + summary_from(e))[:300] if e["num"] else CFG["description"]
+        # meta description corta (Google muestra ~155 caracteres): gancho primero
+        e["meta_desc"] = short_desc(f"{e['guest']}, {role}, en el episodio #{e['num']} de Historias Profesionales. "
+                                    + summary_from(e)) if e["num"] else CFG["description"]
         e["search_short"] = " ".join(norm_words(f"{e['guest']} {e['role']} {e['summary'][:400]}"))
 
     if os.path.exists(OUT):
