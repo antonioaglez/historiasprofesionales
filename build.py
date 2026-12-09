@@ -324,7 +324,7 @@ def summary_from(e):
 
 # ---------------------------------------------------------------- plantilla base
 def site_url():
-    u = os.environ.get("SITE_URL") or CFG.get("site_url") or ""
+    u = CFG.get("site_url") or os.environ.get("SITE_URL") or ""  # el dominio propio manda
     return (u.rstrip("/") + "/") if u else ""
 
 
