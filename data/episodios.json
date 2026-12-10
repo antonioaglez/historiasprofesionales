@@ -5,11 +5,13 @@
  },
  "30": {
   "invitado": "Francesca Schipani",
-  "rol": "Fisioterapeuta de suelo pélvico (Yummy Mummy)"
+  "rol": "Fisioterapeuta de suelo pélvico (Yummy Mummy)",
+  "linkedin": "https://www.linkedin.com/in/francesca-schipani-03645a252/"
  },
  "29": {
   "invitado": "Carlos Carrión",
-  "rol": "Supervisor de plataforma petrolífera (Repsol)"
+  "rol": "Supervisor de plataforma petrolífera (Repsol)",
+  "linkedin": "https://www.linkedin.com/in/carlos-carrion-isaacs/"
  },
  "28": {
   "invitado": "M. José López Lacalle",
@@ -17,23 +19,28 @@
  },
  "27": {
   "invitado": "Marina Algaba",
-  "rol": "Ingeniera Biomédica"
+  "rol": "Ingeniera Biomédica",
+  "linkedin": "https://www.linkedin.com/in/marina-algaba-vidoy-463251229/"
  },
  "26": {
   "invitado": "Javier Santamaría",
-  "rol": "Presidente del Consejo Europeo de Pagos"
+  "rol": "Presidente del Consejo Europeo de Pagos",
+  "linkedin": "https://www.linkedin.com/in/javier-santamar%C3%ADa-a8087011/"
  },
  "25": {
   "invitado": "Agustín Rivera",
-  "rol": "Periodista (El Confidencial)"
+  "rol": "Periodista (El Confidencial)",
+  "linkedin": "https://www.linkedin.com/in/agustinrivera/"
  },
  "24": {
   "invitado": "Javier Such",
-  "rol": "Ingeniero de Cálculo y Simulación (General Dynamics)"
+  "rol": "Ingeniero de Cálculo y Simulación (General Dynamics)",
+  "linkedin": "https://www.linkedin.com/in/javier-such-11024b371/"
  },
  "23": {
   "invitado": "Amaya Senciales Echevarría",
-  "rol": "Ingeniera de soporte de producción (Airbus Defence and Space)"
+  "rol": "Ingeniera de soporte de producción (Airbus Defence and Space)",
+  "linkedin": "https://www.linkedin.com/in/amaya-senciales-echevarr%C3%ADa-/"
  },
  "22": {
   "invitado": "Andrés González García",
@@ -41,7 +48,8 @@
  },
  "21": {
   "invitado": "Alberto García Chaparro",
-  "rol": "Campeón del Mundo de Oratoria en Español"
+  "rol": "Campeón del Mundo de Oratoria en Español",
+  "linkedin": "https://www.linkedin.com/in/alberto-garcia-chaparro-asesoria-comunicacion-derecho/"
  },
  "20": {
   "invitado": "Santi Gaitán",
@@ -49,15 +57,18 @@
  },
  "19": {
   "invitado": "J. Antonio Oviedo",
-  "rol": "Technology Consultant (ALTEN)"
+  "rol": "Technology Consultant (ALTEN)",
+  "linkedin": "https://www.linkedin.com/in/jose-antonio-oviedo-oliver-018857186/"
  },
  "18": {
   "invitado": "William Wang",
-  "rol": "Doctor en Economía & Profesor Universitario (Universidad Europea)"
+  "rol": "Doctor en Economía & Profesor Universitario (Universidad Europea)",
+  "linkedin": "https://www.linkedin.com/in/william-hongsong-wang-ph-d-b401324a/"
  },
  "17": {
   "invitado": "Carlos Paz",
-  "rol": "Consultor Supply Chain & Operations (PwC)"
+  "rol": "Consultor Supply Chain & Operations (PwC)",
+  "linkedin": "https://www.linkedin.com/in/carlos-p-052400205/"
  },
  "16": {
   "invitado": "Pablo Cuevas",
@@ -65,7 +76,8 @@
  },
  "15": {
   "invitado": "M. Victoria Fernández",
-  "rol": "Psicóloga Sanitaria"
+  "rol": "Psicóloga Sanitaria",
+  "linkedin": "https://www.linkedin.com/in/m%C2%AA-victoria-fern%C3%A1ndez-l%C3%B3pez-22814a39/"
  },
  "14": {
   "invitado": "Santi Millón",
@@ -89,7 +101,8 @@
  },
  "9": {
   "invitado": "Gonzalo Muñoz",
-  "rol": "Responsable de Oficina Técnica (Sanz Clima)"
+  "rol": "Responsable de Oficina Técnica (Sanz Clima)",
+  "linkedin": "https://www.linkedin.com/in/gonzalo-mu%C3%B1oz-d%C3%ADaz-a48899115/"
  },
  "8": {
   "invitado": "Francis Báez",
@@ -109,7 +122,8 @@
  },
  "4": {
   "invitado": "Álvaro Ortiz",
-  "rol": "Auditor Financiero Junior (PwC)"
+  "rol": "Auditor Financiero Junior (PwC)",
+  "linkedin": "https://www.linkedin.com/in/alvaro-ortiz-mdz/"
  },
  "3": {
   "invitado": "Sarah Espejo",
@@ -117,11 +131,13 @@
  },
  "2": {
   "invitado": "Sofía Laukamp",
-  "rol": "Digital Marketing Specialist"
+  "rol": "Digital Marketing Specialist",
+  "linkedin": "https://www.linkedin.com/in/sofialaukamp/"
  },
  "1": {
   "invitado": "Jaime García Chaparro",
-  "rol": "Junior Data Scientist (Havas Media Group)"
+  "rol": "Junior Data Scientist (Havas Media Group)",
+  "linkedin": "https://www.linkedin.com/in/jgchaparro/"
  },
  "0": {
   "invitado": "¿Qué es \"Historias Profesionales\"?",
