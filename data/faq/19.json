@@ -1,0 +1,14 @@
+[
+ {
+  "pregunta": "¿Qué hace un ingeniero de verificación y validación?",
+  "respuesta": "Según J. Antonio Oviedo, un ingeniero de verificación y validación no desarrolla código: comprueba que lo que ya está programado está bien programado. El código y el proyecto tienen normas y requisitos que deben cumplirse. En un sistema crítico, donde hay sustancias peligrosas o vidas en juego, tiene que pasar el 100 % de las pruebas, como en un sistema de repostaje de aviones en el aire."
+ },
+ {
+  "pregunta": "¿Cómo es el día a día de un desarrollador de software?",
+  "respuesta": "J. Antonio Oviedo cree que muy pocas empresas no usan hoy la metodología Agile: se define un sprint con una serie de tareas, se estima cuántos días lleva cada una y se fija el plazo, por ejemplo dos semanas. Los problemas se comunican día a día, sin esperar al final. Como herramientas habituales cita Visual Studio para C++ y Git, que según él se usa a diario."
+ },
+ {
+  "pregunta": "¿Qué consejo hay para quien quiere trabajar como desarrollador de software?",
+  "respuesta": "J. Antonio Oviedo aconseja diferenciar bien lo que te gusta de lo que no. Cuenta que al empezar la carrera el código le parecía horrible, pero luego cambió de opinión. Para él, el código tiene que gustarte: si te llegan ofertas de programación y no es lo tuyo, mejor esperar a otra cosa. Advierte de que el agobio de quien lo pasa mal programando puede ser muy grande."
+ }
+]

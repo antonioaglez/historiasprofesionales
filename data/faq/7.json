@@ -1,0 +1,14 @@
+[
+ {
+  "pregunta": "¿Qué hace un analista de señales GNSS?",
+  "respuesta": "Según Óscar Gamallo, GNSS son las constelaciones de satélites, como GPS, GLONASS, Galileo y la china BeiDou, que permiten conocer tu posición en tiempo real en toda la Tierra. Cada satélite manda su posición y el tiempo exacto, y el receptor, por ejemplo el móvil, calcula la solución. En su puesto en el INTA, gran parte del trabajo es aprender e investigar, y ahora trabaja en una herramienta de monitorización de las señales GNSS que entran."
+ },
+ {
+  "pregunta": "¿Cómo se entra a trabajar en el INTA?",
+  "respuesta": "Óscar explica que el INTA es un organismo público de investigación adscrito al Ministerio de Defensa. Él entró con una beca: cada cierto tiempo el INTA pregunta a sus distintas áreas si necesitan a alguien y saca becas a las que se puede presentar la gente. Cuenta que en la suya competían tres o cuatro personas por la plaza, y que por cada puesto suelen presentarse unas cuatro."
+ },
+ {
+  "pregunta": "¿Qué habilidades se piden para trabajar en el sector aeroespacial?",
+  "respuesta": "Óscar cuenta que hay cosas que se dan por sentadas: un inglés automático, ser bueno en matemáticas o en física y saber programar. Además, se valora haber trabajado con algún programa específico. Destaca los proyectos personales y, en el caso de GNSS, tener experiencia con radio definida por software."
+ }
+]

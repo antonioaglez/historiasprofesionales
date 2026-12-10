@@ -1,0 +1,14 @@
+[
+ {
+  "pregunta": "¿Qué hace un ingeniero de oficina técnica?",
+  "respuesta": "Según Gonzalo Muñoz, la oficina técnica es ingeniería: diseña productos a partir de lo que pide el cliente, como un equipo de refrigeración con unas características concretas. El proceso pasa por el diseño, la documentación con todos los planos y un prototipo. En su empresa también se crean en SAP las referencias y la lista de materiales, y el diseño en 3D se hace con un programa específico. Como los productos cambian cada año, hace falta un equipo de oficina técnica potente."
+ },
+ {
+  "pregunta": "¿Hay que saber SAP para trabajar en producción u operaciones?",
+  "respuesta": "Según Gonzalo, SAP es el ERP que su empresa usa para controlar los procesos desde que entra la mercancía en la fábrica hasta que sale, y sirve sobre todo para contabilidad y facturación. Opina que es bastante sencillo de aprender y que no hace falta un curso, porque está hecho para que lo use un operario sin estudios. Recomienda estar abierto a aprender cosas nuevas y, para producción, ser muy resolutivo y tomar decisiones constantemente."
+ },
+ {
+  "pregunta": "¿Qué ventajas tiene trabajar de ingeniero en una empresa pequeña frente a una gran corporación?",
+  "respuesta": "Gonzalo cuenta que pensaba ir a una gran corporación, pero valora que en una empresa pequeña hay más responsabilidad y, si eres bueno, se crece muy rápido. Él pasó de una beca a un contrato indefinido. Dice que el horario es de 8 horas al día, que nadie se queda más allá de las 7:30 y que el sueldo le parece competitivo, aunque amigos suyos en consultoras cobran más y trabajan muchísimo más."
+ }
+]

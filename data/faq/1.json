@@ -1,0 +1,14 @@
+[
+ {
+  "pregunta": "¿Qué hace un científico de datos?",
+  "respuesta": "Según Jaime García Chaparro, el científico de datos trabaja con grandes volúmenes de datos como el analista, pero mira más al futuro que al pasado. Usa modelos estadísticos y programación para intentar predecir cosas como si un cliente va a comprar o a dónde se irá de vacaciones. Jaime explica que no hay una receta fija y que el trabajo es experimentación, no magia."
+ },
+ {
+  "pregunta": "¿Cómo es el día a día de un científico de datos?",
+  "respuesta": "Jaime cuenta que su día a día es cómodo pero intenso, porque exige mucha abstracción con datos, tablas y estructuras. Suele haber una reunión de equipo casi todos los días para comentar los avances, y el resto del tiempo lo dedica a los proyectos. Recomienda parar cada 45 o 50 minutos, y dice que la jornada es de 8 horas, hasta las 17:30 más o menos."
+ },
+ {
+  "pregunta": "¿Cómo se entra en el mundo de la ciencia de datos?",
+  "respuesta": "Jaime recomienda empezar por Python, que según él es fácil de aprender y no tiene un competidor claro, y acompañarlo de SQL, que no caduca nunca. Para formarse, sugiere un bootcamp, porque una carrera es muy larga, o un grado si se quiere algo más práctico y no se tiene uno. Lo más importante para él son los proyectos personales: elegir un tema que apetezca investigar, hacer un proyecto propio con una visualización cuidada y presentarlo."
+ }
+]

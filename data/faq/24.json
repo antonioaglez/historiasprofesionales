@@ -1,0 +1,14 @@
+[
+ {
+  "pregunta": "¿Qué hace un ingeniero de cálculo y simulación?",
+  "respuesta": "Según Javier Such, un modelo de simulación se hace en tres partes: preproceso, cálculo (solver) y postproceso. En el preproceso se prepara el modelo: limpieza geométrica, discretización, materiales, condiciones de contorno y cargas. Después el solver calcula, y puede tardar desde un minuto hasta días. En el postproceso se analizan los resultados, por ejemplo las tensiones y deformaciones en estructuras."
+ },
+ {
+  "pregunta": "¿Para qué sirve la simulación en ingeniería?",
+  "respuesta": "Javier Such explica que sirve para asegurarse de que una pieza o un vehículo va a aguantar antes del ensayo real, que es destructivo y muy caro. Lo compara con hacer un examen sin estudiar: sin simular antes, vas a ciegas. Según él, cuando el modelo está bien hecho, la correlación con la prueba real suele ser del 98 o 99 por ciento. Añade que nunca se llega al 100."
+ },
+ {
+  "pregunta": "¿Qué estudiar para ser ingeniero de cálculo y simulación?",
+  "respuesta": "Javier Such cuenta que empezó ingeniería industrial, pasó por el doble grado de mecánica y eléctrica y acabó decantándose por la rama mecánica, que recomienda por completa. Después hizo un máster de ingeniería de automoción. Dice que lo que le metió en el cálculo y la simulación fue su trabajo de fin de grado, sobre el cálculo estructural del ala de un avión. Menciona programas de referencia como Ansys y Hexagon."
+ }
+]
