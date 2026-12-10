@@ -208,6 +208,13 @@ def duracion(s):
     return f"{h} h {m} min" if h else f"{m} min"
 
 
+def dur_secs(s):
+    parts = [int(x) for x in re.findall(r"\d+", s or "")][-3:]
+    while len(parts) < 3:
+        parts.insert(0, 0)
+    return parts[0] * 3600 + parts[1] * 60 + parts[2]
+
+
 def iso_dur(s):
     parts = [int(x) for x in re.findall(r"\d+", s or "")]
     while len(parts) < 3:
@@ -751,12 +758,12 @@ def episode_ld(e, show):
     if e["youtube"]:
         ld["video"] = {"@type": "VideoObject", "name": e["title"], "description": e.get("long_desc") or e["meta_desc"],
                        "thumbnailUrl": yt_thumb(e["youtube"]), "embedUrl": f"https://www.youtube.com/embed/{e['youtube']}",
-                       "uploadDate": e["date"].strftime("%Y-%m-%d") if e["date"] else None}
+                       "uploadDate": e["date"].strftime("%Y-%m-%dT%H:%M:%S+00:00") if e["date"] else None}
         ch = e.get("chapters") or []
         if ch and e["num"] not in YT_SIN_CAPITULOS:
             ld["video"]["hasPart"] = [
                 {"@type": "Clip", "name": t, "startOffset": a,
-                 **({"endOffset": ch[i + 1][0]} if i + 1 < len(ch) else {}),
+                 "endOffset": ch[i + 1][0] if i + 1 < len(ch) else max(dur_secs(e["duration"]), a + 1),
                  "url": f"https://www.youtube.com/watch?v={e['youtube']}&t={a}s"} for i, (a, t) in enumerate(ch)]
     if site_url():
         ld["url"] = abs_url(f"episodios/{e['slug']}/")
