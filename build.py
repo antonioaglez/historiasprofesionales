@@ -271,7 +271,7 @@ def srt_to_paragraphs(srt):
 LINK_LINE = re.compile(r"(https?://|lnkd\.in|Episodio \d+ en |Redes del Podcast|LinkedIn de )", re.I)
 
 
-def desc_clean(desc_html, drop_topics=False):
+def desc_clean(desc_html, drop_topics=False, drop_chapters=False):
     """Quita de la descripción las líneas de enlaces a plataformas (ya están en los botones)
     y, si se pide, los bullets con emoji (se muestran aparte como temas clave)."""
     out = []
@@ -285,6 +285,8 @@ def desc_clean(desc_html, drop_topics=False):
                 keep.append(s); continue
             t = text_of(s)
             if LINK_LINE.search(t):
+                continue
+            if drop_chapters and (CHAP_RE.match(t) or (CHAP_HEAD.search(t) and len(t) < 20)):
                 continue
             if drop_topics and (re.match(r"^[^\w\s¿¡\"'(«]{1,3}\s", t) and not t[:1].isascii()):
                 continue
@@ -326,6 +328,37 @@ def summary_from(e):
 def site_url():
     u = CFG.get("site_url") or os.environ.get("SITE_URL") or ""  # el dominio propio manda
     return (u.rstrip("/") + "/") if u else ""
+
+
+CHAP_RE = re.compile(r"^\(?(\d{1,2}):(\d{2})(?::(\d{2}))?\)?\s*[-–·]?\s*(.+)$")
+CHAP_HEAD = re.compile(r"cap[ií]tulos", re.I)
+YT_SIN_CAPITULOS = {28, 29, 30}  # el vídeo dura 68-69 s más que el audio: los tiempos de Spotify no casan
+
+
+def chapters_from(desc_html):
+    """Capítulos «(00:01:53) Título» de la descripción del RSS -> [(segundos, título)]."""
+    out = []
+    for seg in re.split(r"<br\s*/?>|</p>", desc_html or ""):
+        m = CHAP_RE.match(text_of(seg))
+        if m:
+            a, b, c, t = m.groups()
+            secs = int(a) * 3600 + int(b) * 60 + int(c) if c else int(a) * 60 + int(b)
+            out.append((secs, t.strip()))
+    return out if len(out) >= 3 else []
+
+
+def hms(secs):
+    h, r = divmod(secs, 3600)
+    m, s_ = divmod(r, 60)
+    return f"{h}:{m:02d}:{s_:02d}" if h else f"{m}:{s_:02d}"
+
+
+def load_faq(num):
+    f = os.path.join(ROOT, "data", "faq", f"{num}.json")
+    try:
+        return [(x["pregunta"], x["respuesta"]) for x in json.load(open(f, encoding="utf-8"))]
+    except Exception:
+        return []
 
 
 def short_desc(t, n=158):
@@ -435,7 +468,9 @@ def ep_links(e):
 
 def episode_buttons(e):
     return "".join(
-        f'<a class="pbtn pbtn-{l["id"]}" href="{esc(l["url"])}" target="_blank" rel="noopener">{icon(l["id"])}<span>{esc(l["name"])}</span></a>'
+        f'<a class="pbtn pbtn-{l["id"]}" href="{esc(l["url"])}" target="_blank" rel="noopener"'
+        f' data-goatcounter-click="plataforma-{l["id"]}-ep{e["num"]}" data-goatcounter-title="{esc(l["name"])} · Episodio #{e["num"]}">'
+        f'{icon(l["id"])}<span>{esc(l["name"])}</span></a>'
         for l in ep_links(e))
 
 
@@ -705,7 +740,8 @@ def episode_ld(e, show):
           "partOfSeries": {"@type": "PodcastSeries", "name": CFG["site_name"], "url": site_url() or None},
           "image": e["image"] if e["image"].startswith("http") or not site_url() else abs_url(e["image"]), "inLanguage": "es",
           "author": {"@type": "Person", "name": CFG["host_full"]},
-          "actor": [{"@type": "Person", "name": e["guest"], "jobTitle": e["role"]}]}
+          "actor": [dict({"@type": "Person", "name": e["guest"], "jobTitle": e["role"]},
+                         **({"sameAs": [e["linkedin"]]} if e.get("linkedin") else {}))]}
     if e["date"]:
         ld["datePublished"] = e["date"].strftime("%Y-%m-%d")
     if e["duration"]:
@@ -716,6 +752,12 @@ def episode_ld(e, show):
         ld["video"] = {"@type": "VideoObject", "name": e["title"], "description": e.get("long_desc") or e["meta_desc"],
                        "thumbnailUrl": yt_thumb(e["youtube"]), "embedUrl": f"https://www.youtube.com/embed/{e['youtube']}",
                        "uploadDate": e["date"].strftime("%Y-%m-%d") if e["date"] else None}
+        ch = e.get("chapters") or []
+        if ch and e["num"] not in YT_SIN_CAPITULOS:
+            ld["video"]["hasPart"] = [
+                {"@type": "Clip", "name": t, "startOffset": a,
+                 **({"endOffset": ch[i + 1][0]} if i + 1 < len(ch) else {}),
+                 "url": f"https://www.youtube.com/watch?v={e['youtube']}&t={a}s"} for i, (a, t) in enumerate(ch)]
     if site_url():
         ld["url"] = abs_url(f"episodios/{e['slug']}/")
     return ld
@@ -808,6 +850,22 @@ def build_episode(e, eps, show):
     media = lite_yt(e, rel).replace('loading="lazy"', 'fetchpriority="high"') if e["youtube"] else f'<img class="cover" src="{esc(e["image_web"] if e["image_web"].startswith("http") else rel + e["image_web"])}"{fallback_attr(e)} alt="">'
     topics = "".join(f'<li><span class="t-emoji" aria-hidden="true">{esc(em)}</span><span>{esc(t)}</span></li>' for em, t in e["topics"])
     topics_html = f'<h2>Temas clave</h2><ul class="topics">{topics}</ul>' if topics else ""
+    ch = e.get("chapters") or []
+    link_ch = e["youtube"] and e["num"] not in YT_SIN_CAPITULOS
+    chapters_html = ""
+    if ch:
+        items = "".join(
+            (f'<li><a href="https://www.youtube.com/watch?v={e["youtube"]}&amp;t={a}s" target="_blank" rel="noopener"'
+             f' data-goatcounter-click="capitulo-ep{e["num"]}">'
+             f'<span class="muted">{hms(a)}</span> {esc(t)}</a></li>' if link_ch else
+             f'<li><span class="muted">{hms(a)}</span> {esc(t)}</li>') for a, t in ch)
+        chapters_html = (f'<h2>Capítulos</h2><ol class="chapters" style="list-style:none;padding:0;display:grid;gap:6px">{items}</ol>'
+                         + ('<p class="muted small">Cada capítulo abre el vídeo en YouTube en ese minuto.</p>' if link_ch else ""))
+    faq = e.get("faq") or []
+    faq_html = ""
+    if faq:
+        faq_html = '<h2>Preguntas frecuentes</h2>' + "".join(
+            f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in faq)
     tr = e["transcript_paras"]
     tr_html = ""
     if tr:
@@ -841,8 +899,10 @@ def build_episode(e, eps, show):
     <div class="ep-cols">
       <div class="ep-main prose">
         <h2>De qué hablamos</h2>
-        <div class="ep-desc-body">{desc_clean(e['desc_html'], bool(e['topics'])) or f"<p>{esc(e['summary'])}</p>"}</div>
+        <div class="ep-desc-body">{desc_clean(e['desc_html'], bool(e['topics']), bool(e.get('chapters'))) or f"<p>{esc(e['summary'])}</p>"}</div>
         {topics_html}
+        {chapters_html}
+        {faq_html}
         {tr_html}
       </div>
       <aside class="ep-side">
@@ -862,11 +922,16 @@ def build_episode(e, eps, show):
 {modal_html()}
 {ep_data_json(rel_eps, rel)}
 """
-    title = f"{e['guest']}, {role_base(e['role']) or 'invitado'} · Episodio #{e['num']} | {CFG['site_name']}"
+    rb = role_base(e['role'])
+    title = (f"{rb[:1].upper() + rb[1:]}: {e['guest']} · {CFG['site_name']} #{e['num']}" if rb
+             else f"{e['guest']} · Episodio #{e['num']} | {CFG['site_name']}")
     return page(title, e["meta_desc"], body, rel, e["og"], f"episodios/{e['slug']}/", "", [episode_ld(e, show), {
         "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": site_url() or None},
-            {"@type": "ListItem", "position": 2, "name": f"Episodio #{e['num']}", "item": abs_url(f'episodios/{e["slug"]}/') or None}]}])
+            {"@type": "ListItem", "position": 2, "name": f"Episodio #{e['num']}", "item": abs_url(f'episodios/{e["slug"]}/') or None}]}]
+        + ([{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in e["faq"]]}]
+           if e.get("faq") else []))
 
 
 # ---------------------------------------------------------------- páginas de tema
@@ -1054,7 +1119,7 @@ def main():
         if e["num"] is None:
             continue
         if e["guest"]:
-            epi[k] = {"invitado": e["guest"], "rol": e["role"]}
+            epi[k] = {**epi.get(k, {}), "invitado": e["guest"], "rol": e["role"]}
         elif k in epi:
             e["title_plataforma"] = e["title"]
             e["guest"], e["role"] = epi[k]["invitado"], epi[k]["rol"]
@@ -1154,6 +1219,10 @@ def main():
                 print("Aviso: transcripción", k, ex, file=sys.stderr)
         e["transcript_paras"] = paras
         e["topics"] = topics_from(e["desc_html"])
+        e["chapters"] = chapters_from(e["desc_html"])
+        e["faq"] = load_faq(e["num"]) if e["num"] is not None else []
+        li = (epi.get(str(e["num"]), {}) or {}).get("linkedin") or (re.findall(r"https?://(?:[a-z]{2,3}\.)?linkedin\.com/in/[\w\-%]+/?", e["desc_html"] or "") or [""])[0]
+        e["linkedin"] = li
         role = role_base(e["role"])
         e["long_desc"] = (f"{e['guest']} ({role}) cuenta su trayectoria en el episodio #{e['num']} de Historias Profesionales. "
                           + summary_from(e))[:300] if e["num"] else CFG["description"]
