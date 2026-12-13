@@ -44,6 +44,10 @@
       // Abierto como archivo local (vista previa) YouTube no deja incrustar: se abre en YouTube
       if (b.querySelector('iframe')) return;
       if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + b.dataset.id, '_blank'); return; }
+      // En el móvil se abre en la app de YouTube: incrustado, YouTube a veces pide iniciar sesión («no eres un bot»)
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 1024) {
+        location.href = 'https://www.youtube.com/watch?v=' + b.dataset.id; return;
+      }
       var f = document.createElement('iframe');
       f.referrerPolicy = 'strict-origin-when-cross-origin';
       f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
