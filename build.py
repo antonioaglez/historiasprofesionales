@@ -547,7 +547,7 @@ def ep_data_json(eps, rel=""):
             "num": f"#{e['num']}" if e["num"] is not None else "", "guest": e["guest"], "role": e["role"],
             "img": img if img.startswith("http") else rel + img,
             "meta": " · ".join(x for x in [fecha_corta(e["date"]), duracion(e["duration"])] if x),
-            "links": ep_links(e), "page": f"{rel}episodios/{e['slug']}/"}
+            "links": ep_links(e), "page": f"{rel}episodios/{e['slug']}/index.html"}
     payload = {"eps": data, "icons": {p["id"]: icon(p["id"]) for p in CFG["platforms"]}}
     js = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return '<script id="ep-data" type="application/json">' + js + '</script>'
@@ -626,8 +626,15 @@ def proximo_html():
     rol = f'<span class="next-rol">{esc(p["rol"])}</span>' if p.get("rol") else ""
     link = (f' <a href="{esc(p["enlace"])}" target="_blank" rel="noopener">Ver el anuncio</a>'
             if p.get("enlace") else "")
-    return (f'<div class="next-guest"><span class="next-lab">Próximo invitado</span>'
-            f'<strong>{esc(p["nombre"])}</strong>{rol}<span class="next-cta">¿Qué le preguntarías?{link}</span></div>')
+    foto = (f'<img class="next-foto" src="{esc(p["foto"])}" alt="{esc(p["nombre"])}" loading="lazy" width="88" height="88">'
+            if p.get("foto") else "")
+    bio = f'<p class="next-bio">{esc(p["bio"])}</p>' if p.get("bio") else ""
+    li = (f'<a class="next-li" href="{esc(p["linkedin"])}" target="_blank" rel="noopener">{icon("linkedin")} LinkedIn</a>'
+          if p.get("linkedin") else "")
+    return (f'<div class="next-guest">{foto}'
+            f'<div class="next-body"><span class="next-lab">Próximo invitado</span>'
+            f'<strong>{esc(p["nombre"])}</strong>{rol}{bio}{li}'
+            f'<span class="next-cta">¿Qué le preguntarías?{link}</span></div></div>')
 
 
 def section_preguntas():
@@ -1255,10 +1262,6 @@ def main():
     json.dump(idx, open(os.path.join(OUT, "assets", "busqueda.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
     def w(path, content):
-        if path.endswith(".html"):
-            # enlaces limpios: «episodios/x/» en vez de «episodios/x/index.html» (y «./» para la portada)
-            content = re.sub(r'href="([^"#:]*?)index\.html(#[^"]*)?"',
-                             lambda m: f'href="{m.group(1) or "./"}{m.group(2) or ""}"', content)
         full = os.path.join(OUT, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         open(full, "w", encoding="utf-8").write(content)

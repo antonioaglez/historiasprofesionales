@@ -243,9 +243,12 @@
   ],
   "goatcounter": "historiasprofesionales",
   "proximo_invitado": {
-    "_info": "Rellenar cuando se anuncie en Instagram (nombre, rol y enlace opcional al post). Dejar nombre vacío para ocultarlo.",
-    "nombre": "",
-    "rol": "",
-    "enlace": ""
+    "_info": "Rellenar cuando se anuncie en Instagram (nombre, rol, enlace opcional al post, foto, bio corta y linkedin, opcionales). Dejar nombre vacío para ocultarlo.",
+    "nombre": "Carmen Alonso Fernández",
+    "rol": "Talent Acquisition en PrimeIT España",
+    "enlace": "",
+    "foto": "assets/proximo/carmen-foto-real.jpg",
+    "bio": "Carmen se dedica a la selección de talento tecnológico en PrimeIT España: entrevista y selecciona cada día a perfiles técnicos sin venir ella misma del mundo técnico.",
+    "linkedin": "https://www.linkedin.com/in/carmenafph/"
   }
 }
