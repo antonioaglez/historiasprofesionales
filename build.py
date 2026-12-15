@@ -547,7 +547,7 @@ def ep_data_json(eps, rel=""):
             "num": f"#{e['num']}" if e["num"] is not None else "", "guest": e["guest"], "role": e["role"],
             "img": img if img.startswith("http") else rel + img,
             "meta": " · ".join(x for x in [fecha_corta(e["date"]), duracion(e["duration"])] if x),
-            "links": ep_links(e), "page": f"{rel}episodios/{e['slug']}/index.html"}
+            "links": ep_links(e), "page": f"{rel}episodios/{e['slug']}/"}
     payload = {"eps": data, "icons": {p["id"]: icon(p["id"]) for p in CFG["platforms"]}}
     js = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return '<script id="ep-data" type="application/json">' + js + '</script>'
@@ -1262,6 +1262,10 @@ def main():
     json.dump(idx, open(os.path.join(OUT, "assets", "busqueda.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
     def w(path, content):
+        if path.endswith(".html"):
+            # enlaces limpios: «episodios/x/» en vez de «episodios/x/index.html» (y «./» para la portada)
+            content = re.sub(r'href="([^"#:]*?)index\.html(#[^"]*)?"',
+                             lambda m: f'href="{m.group(1) or "./"}{m.group(2) or ""}"', content)
         full = os.path.join(OUT, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         open(full, "w", encoding="utf-8").write(content)
