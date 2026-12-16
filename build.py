@@ -650,6 +650,7 @@ def section_preguntas():
       </div>
       <form class="form" id="qform" data-action="{esc(P['form_action'])}">
         <input type="hidden" name="{f['tipo']}" value="Pregunta">
+        <input type="hidden" name="{f['invitado']}" value="{esc(CFG['proximo_invitado']['nombre'])}">
         <label class="check anon"><input type="checkbox" id="anon"> Prefiero preguntar de forma anónima</label>
         <label id="name-label"><span>Tu nombre <span class="muted">(el que aparecerá en la web y diremos en el episodio)</span></span>
           <input type="text" id="nombre" name="{f['nombre']}" required maxlength="80" autocomplete="name">
