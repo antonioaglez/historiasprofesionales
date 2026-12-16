@@ -507,8 +507,9 @@ def card(e, rel="", h="h3"):
     href = f"{rel}episodios/{e['slug']}/index.html"
     return f"""<article class="card reveal" data-search="{esc(e['search_short'])}" data-slug="{e['slug']}" data-sector="{e['sector']}">
   <a class="card-btn" href="{href}" data-ep="{e['slug']}" aria-label="{esc(e['title'])}">
-    <span class="card-img"><img loading="lazy" src="{esc(img if img.startswith('http') else rel + img)}"{fallback_attr(e)} alt="" width="400" height="400"><span class="num">{num}</span><span class="card-play" aria-hidden="true">{icon("play")}</span></span>
+    <span class="card-img"><img loading="lazy" src="{esc(img if img.startswith('http') else rel + img)}"{fallback_attr(e)} alt="" width="400" height="400"></span>
     <span class="card-body">
+      <span class="num">{num}</span>
       <{h} class="card-h">{esc(e['guest'])}</{h}>
       <span class="role">{esc(e['role'])}</span>
       <span class="muted small card-meta">{esc(meta)}</span>
