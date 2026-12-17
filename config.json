@@ -246,10 +246,10 @@
   "proximo_invitado": {
     "_info": "Rellenar cuando se anuncie en Instagram (nombre, rol, enlace opcional al post, foto, bio corta y linkedin, opcionales). Dejar nombre vacío para ocultarlo.",
     "nombre": "Carmen Alonso Fernández",
-    "rol": "Talent Acquisition en PrimeIT España",
+    "rol": "Talent Acquisition en una consultora tecnológica",
     "enlace": "",
     "foto": "assets/proximo/carmen-foto-real.jpg",
-    "bio": "Carmen se dedica a la selección de talento tecnológico en PrimeIT España: entrevista y selecciona cada día a perfiles tecnológicos sin venir ella misma del mundo tecnológico.",
+    "bio": "Carmen se dedica a la selección de talento tecnológico: entrevista y selecciona cada día a perfiles tecnológicos sin venir ella misma del mundo tecnológico.",
     "linkedin": "https://www.linkedin.com/in/carmenafph/"
   }
 }
