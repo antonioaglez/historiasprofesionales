@@ -208,6 +208,7 @@ body.modal-open{overflow:hidden}
 .hp{position:absolute;left:-9999px}
 .form .anon{color:var(--cream);font-weight:600}
 .form label[hidden]{display:none}
+.form[hidden]{display:none}
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding:56px 0 24px;background:#1a0e08}
