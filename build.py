@@ -820,7 +820,7 @@ def build_index(show, eps):
 
 <section class="strip">
   <div class="wrap strip-in">
-    <p><strong>Todo lo que no cabe en un currículum.</strong> {count} historias de profesionales de sectores muy distintos: ingeniería, salud, periodismo, finanzas, arte, deporte…</p>
+    <p><strong>{count} historias</strong> de profesionales de sectores muy distintos: ingeniería, salud, periodismo, finanzas, arte, deporte…</p>
     <a class="btn-ghost" href="#sobre">Qué es Historias Profesionales</a>
   </div>
 </section>
@@ -828,7 +828,7 @@ def build_index(show, eps):
 <section class="sec episodes" id="episodios">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2 class="sec-title">Todos los episodios</h2><p class="sec-sub">Lo que nadie te cuenta de cada profesión</p></div>
+      <div><h2 class="sec-title">Todos los episodios</h2><p class="sec-sub">Busca por profesión o filtra por tema</p></div>
       <label class="search">{icon('search')}<input id="q" type="search" placeholder="Busca una profesión, empresa o tema" aria-label="Buscar episodios"></label>
     </div>
     <div class="fchips" role="group" aria-label="Filtrar por tema">{chips}</div>
@@ -848,7 +848,7 @@ def build_index(show, eps):
 {modal_html()}
 {ep_data_json(eps)}
 """
-    title = f"{CFG['site_name']} · Todo lo que no cabe en un currículum"
+    title = f"{CFG['site_name']} · Detrás de cada persona hay una historia"
     return page(title, CFG["description"], body, "", "assets/og/portada.jpg", "", "", lds, home=True)
 
 
@@ -1091,7 +1091,7 @@ def make_images(eps, offline):
         im.paste(lg.resize((w, h), Image.LANCZOS), ((1200 - w) // 2, (630 - h) // 2))
         im.save(os.path.join(og_dir, "portada.jpg"), quality=88, optimize=True)
     else:
-        og("portada.jpg", "PÓDCAST DE ENTREVISTAS", "Historias Profesionales", "Todo lo que no cabe en un currículum.")
+        og("portada.jpg", "PÓDCAST DE ENTREVISTAS", "Historias Profesionales", "Detrás de cada persona hay una historia.")
     for e in eps:
         cover = None
         src = e["image"]
