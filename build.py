@@ -651,6 +651,7 @@ def section_preguntas():
       <form class="form" id="qform" data-action="{esc(P['form_action'])}">
         <input type="hidden" name="{f['tipo']}" value="Pregunta">
         <input type="hidden" name="{f['invitado']}" value="{esc(CFG['proximo_invitado']['nombre'])}">
+        <div class="hp" aria-hidden="true"><label>Deja este campo vacío <input type="text" name="asunto" class="trampa" tabindex="-1" autocomplete="off"></label></div>
         <label class="check anon"><input type="checkbox" id="anon"> Prefiero preguntar de forma anónima</label>
         <label id="name-label"><span>Tu nombre <span class="muted">(el que aparecerá en la web y diremos en el episodio)</span></span>
           <input type="text" id="nombre" name="{f['nombre']}" required maxlength="80" autocomplete="name">
@@ -716,6 +717,7 @@ def section_proponer():
       <form class="form" id="pform" data-action="{esc(P['form_action'])}">
         <input type="hidden" name="{f['tipo']}" value="Propuesta de invitado">
         <input type="hidden" name="{f['mensaje']}" id="pmsg">
+        <div class="hp" aria-hidden="true"><label>Deja este campo vacío <input type="text" name="asunto" class="trampa" tabindex="-1" autocomplete="off"></label></div>
         <label>¿A quién propones? <input type="text" id="p-quien" required maxlength="120" placeholder="Nombre y apellidos"></label>
         <label>¿A qué se dedica? <input type="text" id="p-rol" required maxlength="160" placeholder="Profesión, cargo o empresa"></label>
         <label><span>¿Cómo podemos contactarle? <span class="muted">(LinkedIn, Instagram, correo…)</span></span>
