@@ -250,11 +250,11 @@
   "goatcounter": "historiasprofesionales",
   "proximo_invitado": {
     "_info": "Rellenar cuando se anuncie en Instagram (nombre, rol, enlace opcional al post, foto, bio corta y linkedin, opcionales). Dejar nombre vacío para ocultarlo.",
-    "nombre": "Carmen Alonso Fernández",
-    "rol": "Talent Acquisition en una consultora tecnológica",
+    "nombre": "David Castells Cercadillo",
+    "rol": "Analista de venture capital en Mission",
     "enlace": "",
-    "foto": "assets/proximo/carmen-foto-real.jpg",
-    "bio": "Carmen se dedica a la selección de talento tecnológico: entrevista y selecciona cada día a perfiles tecnológicos sin venir ella misma del mundo tecnológico.",
-    "linkedin": "https://www.linkedin.com/in/carmenafph/"
+    "foto": "assets/proximo/david-castells.webp",
+    "bio": "En Mission, un fondo de venture capital, David analiza startups que están empezando. También coordina baby vc, un programa que forma a jóvenes en este sector, en Madrid, Barcelona y Lisboa.",
+    "linkedin": "https://www.linkedin.com/in/daviddcastells"
   }
 }
