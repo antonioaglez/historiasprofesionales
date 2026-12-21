@@ -143,9 +143,19 @@
   function sendForm(form, btn, thanks, label, prep) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      // Antispam: campo invisible que solo rellenan los bots. Si trae algo, no se envía a Google Forms
+      var trampa = form.querySelector('.trampa');
+      if (trampa && trampa.value) {
+        if (!form.querySelector('.form-err')) {
+          var e = document.createElement('p'); e.className = 'form-err';
+          e.textContent = 'No se ha podido enviar. Escríbenos a historiasprofesionales@gmail.com.'; form.appendChild(e);
+        }
+        return;
+      }
       if (prep) prep();
       btn.disabled = true; btn.textContent = 'Enviando…';
       var body = new URLSearchParams(new FormData(form));
+      if (trampa) body.delete(trampa.name);
       fetch(form.dataset.action, { method: 'POST', mode: 'no-cors', body: body })
         .then(function () { form.hidden = true; thanks.hidden = false; })
         .catch(function () {
