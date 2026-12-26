@@ -426,6 +426,8 @@ def page(title, desc, body, rel="", og_image="", path="", extra_head="", ld=None
 <link rel="preload" href="{rel}assets/fonts/bowlby-one-sc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{rel}assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}assets/style.css">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mv')</script>
+<link rel="stylesheet" href="{rel}assets/movimiento.css">
 {extra_head}{lds}{stats}
 </head>
 <body>
@@ -456,6 +458,7 @@ def page(title, desc, body, rel="", og_image="", path="", extra_head="", ld=None
   <div class="wrap foot-base"><span>© {year} {esc(CFG['site_name'])} · <a href="{rel}privacidad/index.html">Privacidad</a> · <a href="{rel}aviso-legal/index.html">Aviso legal</a></span><span class="socials">{socials}</span></div>
 </footer>
 <script src="{rel}assets/app.js" defer></script>
+<script src="{rel}assets/movimiento.js" defer></script>
 </body>
 </html>
 """
@@ -636,6 +639,34 @@ def proximo_html():
             f'<div class="next-body"><span class="next-lab">Próximo invitado</span>'
             f'<strong>{esc(p["nombre"])}</strong>{rol}{bio}{li}'
             f'<span class="next-cta">¿Qué le preguntarías?{link}</span></div></div>')
+
+
+# Invitados de la escalera de la portada, de abajo arriba: (episodio, oficio, ancho y alto de assets/gente/N.webp).
+# En móvil solo salen los cinco primeros. Las fotos van recortadas, sin fondo.
+ESCALERA = [
+    (29, "Supervisor de plataforma petrolífera", 453, 440), (30, "Fisioterapeuta de suelo pélvico", 406, 440),
+    (20, "Mago", 480, 358), (10, "Arquitecta", 374, 440), (16, "Dueño de un bar", 382, 440),
+    (22, "El cura del pádel", 400, 440), (26, "Presidente del Consejo Europeo de Pagos", 451, 440),
+    (27, "Ingeniera biomédica", 464, 440),
+]
+
+
+def escalera_html(eps):
+    por_num = {str(e["num"]): e for e in eps}
+    out = []
+    for n, oficio, ancho, alto in ESCALERA:
+        e = por_num.get(str(n))
+        if not e:
+            continue
+        foto = f"assets/gente/{n}.webp"
+        out.append(
+            f'<div class="g-col" style="--i:{len(out)}"><a class="card-btn persona" href="episodios/{e["slug"]}/index.html" data-ep="{e["slug"]}"'
+            f' data-o="{esc(oficio)}" data-g="{esc(e["guest"])}, episodio {n}" aria-label="{esc(oficio)}: {esc(e["guest"])}, episodio {n}">'
+            f'<span class="fig"><i style="-webkit-mask-image:url({foto});mask-image:url({foto})"></i>'
+            f'<img src="{foto}" alt="" width="{ancho}" height="{alto}" loading="lazy"></span></a></div>')
+    if not out:
+        return ""
+    return f'  <div class="wrap gente"><p class="g-quien"><b></b><span></span></p><div class="g-fila">{"".join(out)}</div></div>\n'
 
 
 def newsletter_activo():
@@ -860,7 +891,7 @@ def build_index(show, eps):
 </section>
 
 <section class="strip">
-  <div class="wrap strip-in">
+{escalera_html(eps)}  <div class="wrap strip-in">
     <p><strong>{count} historias</strong> de profesionales de sectores muy distintos: ingeniería, salud, periodismo, finanzas, arte, deporte…</p>
     <a class="btn-ghost" href="#sobre">Qué es Historias Profesionales</a>
   </div>
