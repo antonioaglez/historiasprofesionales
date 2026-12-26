@@ -450,7 +450,7 @@ def page(title, desc, body, rel="", og_image="", path="", extra_head="", ld=None
       <div><h2 class="foot-h">Escúchalo</h2>{''.join(f'<a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["name"])}</a>' for p in CFG['platforms'])}</div>
       <div><h2 class="foot-h">Síguelo</h2>{''.join(f'<a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["name"])}</a>' for s in CFG['socials'] if s['id'] != 'youtube')}</div>
       <div><h2 class="foot-h">Temas</h2>{''.join(f'<a href="{rel}temas/{s["slug"]}/index.html">{esc(s["nombre"])}</a>' for s in CFG['sectores'])}</div>
-      <div><h2 class="foot-h">Contacto</h2><a href="mailto:{esc(CFG['email'])}">{esc(CFG['email'])}</a><a href="{nav_href('preguntas')}">Envía tu pregunta</a></div>
+      <div><h2 class="foot-h">Contacto</h2><a href="mailto:{esc(CFG['email'])}">{esc(CFG['email'])}</a><a href="{nav_href('preguntas')}">Envía tu pregunta</a>{f'<a href="{nav_href("newsletter")}">Newsletter</a>' if newsletter_activo() else ''}</div>
     </div>
   </div>
   <div class="wrap foot-base"><span>© {year} {esc(CFG['site_name'])} · <a href="{rel}privacidad/index.html">Privacidad</a> · <a href="{rel}aviso-legal/index.html">Aviso legal</a></span><span class="socials">{socials}</span></div>
@@ -636,6 +636,45 @@ def proximo_html():
             f'<div class="next-body"><span class="next-lab">Próximo invitado</span>'
             f'<strong>{esc(p["nombre"])}</strong>{rol}{bio}{li}'
             f'<span class="next-cta">¿Qué le preguntarías?{link}</span></div></div>')
+
+
+def newsletter_activo():
+    """La newsletter (alta, enlace del pie y privacidad) solo sale si config.json → newsletter.form_action está relleno."""
+    return bool((CFG.get("newsletter") or {}).get("form_action"))
+
+
+def section_newsletter():
+    if not newsletter_activo():
+        return ""
+    B = CFG["newsletter"]
+    return f"""
+<section class="sec newsletter" id="newsletter">
+  <div class="wrap preg-in">
+    <div class="preg-text">
+      <p class="eyebrow">Newsletter</p>
+      <h2 class="sec-title">{esc(B['titulo'])}</h2>
+      <p class="lead">{esc(B['texto'])}</p>
+    </div>
+    <div>
+      <div class="thanks" id="bthanks" hidden role="status">
+        <h3>Falta un paso</h3>
+        <p>Te hemos enviado un correo para confirmar el alta. Pulsa el enlace y ya estás dentro. Si no lo ves, mira en spam o en Promociones.</p>
+      </div>
+      <div class="thanks" id="bok" hidden role="status">
+        <h3>Suscripción confirmada</h3>
+        <p>Ya estás dentro. Te escribiré cuando salga un episodio nuevo.</p>
+      </div>
+      <form class="form" id="bform" data-action="{esc(B['form_action'])}">
+        <div class="hp" aria-hidden="true"><label>Deja este campo vacío <input type="text" name="asunto" class="trampa" tabindex="-1" autocomplete="off"></label></div>
+        <label>Tu correo <input type="email" name="email_address" required maxlength="120" autocomplete="email" placeholder="nombre@correo.com"></label>
+        <label class="check"><input type="checkbox" required> <span>Quiero recibir la newsletter de Historias Profesionales por correo.</span></label>
+        <p class="muted small legal-note">Te das de baja con un clic en cualquier correo. Más información en la <a href="privacidad/index.html">política de privacidad</a>.</p>
+        <button class="btn" type="submit" id="bsend">Apuntarme</button>
+      </form>
+    </div>
+  </div>
+</section>
+"""
 
 
 def section_preguntas():
@@ -843,6 +882,7 @@ def build_index(show, eps):
     <p class="temas-links muted small">Explora por temas: {temas}</p>
   </div>
 </section>
+{section_newsletter()}
 {section_preguntas()}
 {section_proponer()}
 {section_sobre()}
@@ -988,12 +1028,13 @@ def build_legal(kind):
 <p>Solo a través de los formularios de esta web.</p>
 <p><strong>«Pregunta al próximo invitado»:</strong> tu nombre (o «Anónimo» si eliges preguntar de forma anónima) y tu pregunta. Los usamos para leer tu pregunta, para hacerla durante la grabación del pódcast y, si la aprobamos, para publicarla en esta web junto a tu nombre (o como «Anónimo») y la fecha.</p>
 <p><strong>«Propón un invitado»:</strong> tu nombre, tu correo si decides darlo y los datos de la persona que propones (nombre, a qué se dedica, un contacto y por qué la propones). Los usamos solo para valorar la propuesta y, si encaja, escribir a esa persona para invitarla. Las propuestas nunca se publican. Te pedimos que facilites solo un contacto público (por ejemplo, su perfil de LinkedIn o de Instagram) o uno que la persona propuesta haya aceptado compartir. Si eres la persona propuesta y no quieres que usemos tus datos, escríbenos y los borraremos.</p>
+{'<p><strong>«Newsletter»:</strong> tu correo electrónico. Lo usamos solo para enviarte la newsletter del pódcast. El alta se completa cuando confirmas desde el correo que te enviamos. También vemos si se abren los correos y qué enlaces se pulsan, para saber qué contenidos interesan.</p>' if newsletter_activo() else ''}
 <h2>Base legal</h2>
-<p>Tu consentimiento, que das al marcar la casilla del formulario. Puedes retirarlo cuando quieras escribiendo al correo de contacto.</p>
+<p>Tu consentimiento, que das al marcar la casilla del formulario. Puedes retirarlo cuando quieras escribiendo al correo de contacto{' o, en la newsletter, con el enlace de baja que lleva cada correo' if newsletter_activo() else ''}.</p>
 <h2>Dónde se guardan y quién los trata</h2>
-<p>Los mensajes se guardan en Google Forms y Google Sheets (Google Ireland Ltd.), que actúa como encargado del tratamiento. Google puede tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo). No cedemos tus datos a nadie más.</p>
+<p>Los mensajes se guardan en Google Forms y Google Sheets (Google Ireland Ltd.), que actúa como encargado del tratamiento. Google puede tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo). {'El correo de quienes se apuntan a la newsletter se guarda en Kit (antes ConvertKit), una empresa de Estados Unidos que lo envía por nosotros como encargada del tratamiento. Los datos se tratan fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo). ' if newsletter_activo() else ''}No cedemos tus datos a nadie más.</p>
 <h2>Cuánto tiempo</h2>
-<p>Hasta que pidas que los borremos o, como máximo, dos años desde el envío. Las preguntas que ya se hayan emitido en un episodio pueden seguir formando parte de esa grabación.</p>
+<p>Hasta que pidas que los borremos o, como máximo, dos años desde el envío. Las preguntas que ya se hayan emitido en un episodio pueden seguir formando parte de esa grabación.{' Tu correo de la newsletter se conserva hasta que te des de baja o nos pidas que lo borremos.' if newsletter_activo() else ''}</p>
 <h2>Tus derechos</h2>
 <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo a <a href="mailto:{esc(CFG['email'])}">{esc(CFG['email'])}</a>. Si crees que no los hemos tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 <h2>Cookies y servicios externos</h2>
