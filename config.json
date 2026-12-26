@@ -248,6 +248,12 @@
     ]
   ],
   "goatcounter": "historiasprofesionales",
+  "newsletter": {
+    "_info": "form_action = dirección del formulario de Kit (https://app.kit.com/forms/<id>/subscriptions). Vacío = la newsletter no sale en la web.",
+    "form_action": "https://app.kit.com/forms/10383980/subscriptions",
+    "titulo": "Lo mejor de cada episodio, en tu correo",
+    "texto": "Cuando sale un episodio nuevo, te escribo con el enlace y tres ideas útiles de la entrevista. Se lee en dos minutos."
+  },
   "proximo_invitado": {
     "_info": "Rellenar cuando se anuncie en Instagram (nombre, rol, enlace opcional al post, foto, bio corta y linkedin, opcionales). Dejar nombre vacío para ocultarlo.",
     "nombre": "David Castells Cercadillo",
