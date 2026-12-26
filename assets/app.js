@@ -188,6 +188,11 @@
     });
   }
 
+  var bform = document.getElementById('bform');
+  if (bform) sendForm(bform, document.getElementById('bsend'), document.getElementById('bthanks'), 'Apuntarme');
+  // Kit devuelve aquí a quien confirma desde el correo (?newsletter=confirmada)
+  if (bform && /[?&]newsletter=confirmada/.test(location.search)) { bform.hidden = true; document.getElementById('bok').hidden = false; }
+
   // ---------- Muro de preguntas publicadas (hoja de Google publicada en CSV)
   var muro = document.getElementById('muro');
   function parseCSV(t) {
