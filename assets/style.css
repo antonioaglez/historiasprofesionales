@@ -199,7 +199,7 @@ body.modal-open{overflow:hidden}
 .form-sec{padding:20px 0 90px}
 .form{display:flex;flex-direction:column;gap:18px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
 .form label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:.95rem}
-.form input[type=text],.form select,.form textarea{background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--cream);font:inherit;padding:12px 14px;font-weight:500}
+.form input[type=text],.form input[type=email],.form select,.form textarea{background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--cream);font:inherit;padding:12px 14px;font-weight:500}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--orange)}
 .form .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;color:var(--muted)}
 .form .check input{margin-top:5px;accent-color:var(--orange)}
@@ -420,7 +420,7 @@ h1,h2,h3{text-wrap:balance}
 .preguntas{background:var(--bg2)}
 .preg-in{gap:64px}
 .form{border-radius:var(--r);padding:28px;gap:20px}
-.form input[type=text],.form select,.form textarea{border-radius:var(--r);border-color:rgba(243,235,221,.26);min-height:48px;padding:12px 14px}
+.form input[type=text],.form input[type=email],.form select,.form textarea{border-radius:var(--r);border-color:rgba(243,235,221,.26);min-height:48px;padding:12px 14px}
 .form .check input{width:18px;height:18px;margin-top:3px;flex:none}
 .next-guest{display:grid;grid-template-columns:72px 1fr;column-gap:16px;row-gap:2px;align-items:center;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:20px 0;margin:22px 0}
 .next-guest .next-foto{width:72px;height:72px;border:0;grid-row:1 / span 3}
@@ -591,3 +591,8 @@ h1,h2,h3{text-wrap:balance}
   .pbtns-big .pbtn{justify-content:flex-start}
   .ep-desc{margin-top:28px;border-top:1px solid var(--line)}
 }
+
+/* newsletter */
+.newsletter{padding:88px 0;background:var(--bg2)}
+.newsletter .form{background:var(--bg)}
+@media (max-width:860px){.newsletter{padding:64px 0}}
