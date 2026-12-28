@@ -102,6 +102,16 @@ def spotify_url(link, transcript):
     return f"https://open.spotify.com/episode/{m.group(1)}" if m else link
 
 
+def corregir_erratas(num, t):
+    """Erratas de las descripciones que llegan del RSS -> data/erratas.json: {"20": [["mal", "bien"]]}."""
+    path = os.path.join(ROOT, "data", "erratas.json")
+    pares = json.load(open(path, encoding="utf-8")).get(str(num), []) if os.path.exists(path) else []
+    for mal, bien in pares:
+        patron = r"(?:\s|&nbsp;|\u00a0)+".join(re.escape(p) for p in mal.split())
+        t = re.sub(patron, lambda m: bien, t)
+    return t
+
+
 def parse_rss(xml_bytes):
     root = ET.fromstring(xml_bytes)
     ch = root.find("channel")
@@ -117,6 +127,7 @@ def parse_rss(xml_bytes):
         im = it.find("itunes:image", NS)
         tr = it.find("podcast:transcript", NS)
         desc = it.findtext("description", "") or it.findtext("itunes:summary", "", NS)
+        desc = corregir_erratas(num, desc)
         try:
             date = dt.datetime.strptime(it.findtext("pubDate", "")[:25].strip(), "%a, %d %b %Y %H:%M:%S")
         except ValueError:
