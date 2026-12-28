@@ -1355,6 +1355,13 @@ def main():
     w("privacidad/index.html", build_legal("privacidad"))
     w("aviso-legal/index.html", build_legal("aviso-legal"))
     w("404.html", build_404())
+    # Enlace corto historiasprofesionales.com/whatsapp -> canal de WhatsApp (dirección en config.json)
+    wa = next((r["url"] for r in CFG["socials"] if r["id"] == "whatsapp"), "")
+    if wa:
+        w("whatsapp/index.html", '<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8">'
+          '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
+          f'<title>Canal de WhatsApp | {esc(CFG["site_name"])}</title><meta http-equiv="refresh" content="0; url={esc(wa)}">'
+          f'</head><body><p><a href="{esc(wa)}">Ir al canal de WhatsApp de {esc(CFG["site_name"])}</a></p></body></html>\n')
     w(".nojekyll", "")
     base = site_url()
     if base:
