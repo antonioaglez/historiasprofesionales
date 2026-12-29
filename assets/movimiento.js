@@ -28,7 +28,7 @@
       fila.classList.add('apagada', 'fuera');
       const ver = gente.filter(x => x.offsetParent);
       /* Cada invitado se queda lo que se tarda en leer su texto. Si la franja sale de la pantalla, espera. */
-      const lee = a => 1100 + 45 * (a.dataset.o.length + a.dataset.g.length);
+      const lee = a => 700 + 30 * (a.dataset.o.length + a.dataset.g.length);
       let n = 0, reloj = 0;
       const paso = () => {
         if (tomado) return;
