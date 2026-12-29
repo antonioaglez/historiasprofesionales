@@ -290,7 +290,7 @@ LINK_LINE = re.compile(r"(https?://|lnkd\.in|Episodio \d+ en |Redes del P[oó]dc
 # Spotify a veces pega en un solo párrafo el texto y los enlaces: aquí empiezan los enlaces
 LINK_START = re.compile(r"(?:<\w+[^>]*>\s*)*(?:LinkedIn de [^<:]{1,60}:|Redes del P[oó]dcast)", re.I)
 AVISO_WEB = re.compile(r"Transcripción completa.*la web del p[oó]dcast"
-                       r"|^\W*Episodio \d+ ya disponible!?$|^\W*Queremos saber tu opinión\W*$|^\W*Sigue Historias Profesionales en ", re.I)  # sobra en la propia web
+                       r"|^\W*Episodio \d+ ya disponible!?$|^\W*Queremos saber tu opinión\W*$|^\W*Sigue Historias Profesionales en |^\W*Síguenos en Instagram", re.I)  # sobra en la propia web
 TOPIC_MAX = 300  # un «bullet» más largo es un párrafo entero que empieza con emoji
 
 
