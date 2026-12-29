@@ -578,7 +578,7 @@ h1,h2,h3{text-wrap:balance}
 .ep-main .ep-desc-body,.ep-main p,.ep-main .muted,.ep-cols .tr-body{color:var(--ink2)}
 .ep-main .ep-desc-body strong{color:var(--ink)}
 .ep-cols .topics li{color:var(--ink)}
-.ep-main a{color:var(--orange-d)}
+.ep-main a,.ep-main .ep-desc-body p a{color:var(--orange-d)}
 .ep-cols .transcript{background:var(--paper);border-color:var(--line-d)}
 .ep-cols .transcript summary h2::after{color:var(--ink2)}
 .ep-cols .side-box{background:var(--bg);color:var(--cream);border:0}

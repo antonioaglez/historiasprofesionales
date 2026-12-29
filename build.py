@@ -349,6 +349,66 @@ def desc_clean(desc_html, drop_topics=False, drop_chapters=False, drop_aviso=Fal
     return "".join(out)
 
 
+MAX_ENLACES = 4  # por episodio, para no llenar el texto de enlaces
+REDES_ARROBA = {"instagram": "https://www.instagram.com/{}/", "tiktok": "https://www.tiktok.com/@{}",
+                "youtube": "https://www.youtube.com/@{}", "threads": "https://www.threads.com/@{}"}
+
+
+def enlazar(cuerpo, e, eps, rel=""):
+    """Enlaces dentro de «De qué hablamos»: @perfiles, direcciones web, «los comentarios» (al vídeo), el LinkedIn
+    del invitado, quien presenta y lo apuntado en data/enlaces_texto.json. Cada destino una vez y MAX_ENLACES como mucho."""
+    ruta = os.path.join(ROOT, "data", "enlaces_texto.json")
+    a_mano = json.load(open(ruta, encoding="utf-8")).get(str(e["num"]), {}) if os.path.exists(ruta) else {}
+    # Spotify deja a veces enlaces sin destino real (la portada de LinkedIn): fuera, queda el texto
+    cuerpo = re.sub(r'<a href="https?://(?:www\.)?linkedin\.com/?"[^>]*>(.*?)</a>', r"\1", cuerpo, flags=re.S)
+    reglas = []  # (patrón, destino o función)
+    fin = r"(?![\w@/])"
+
+    def arroba(m):
+        antes = m.string[:m.start()]
+        red = re.findall(r"instagram|tiktok|youtube|threads", antes[-60:], re.I)
+        if not red and m[1].lower() != "historiasprofesionales":
+            return ""
+        return REDES_ARROBA[red[-1].lower() if red else "instagram"].format(m[1].rstrip("."))
+    reglas.append((r"(?<![\w.])@([A-Za-z0-9_](?:[\w.]*\w)?)", arroba))
+    reglas.append((r"(?<![\w@/.])(?:https?://|www\.|historiasprofesionales\.com)[^\s<>()«»]*[^\s<>()«».,;:!?]",
+                   lambda m: m[0] if m[0].startswith("http") else "https://" + m[0]))
+    for texto, url in a_mano.items():
+        if url.startswith("episodio:"):
+            otro = next((x for x in eps if str(x["num"]) == url[9:]), None)
+            url = f'{rel}episodios/{otro["slug"]}/index.html' if otro else ""
+        elif url == "linkedin":  # el texto llama al invitado de otra forma que el título
+            url = e.get("linkedin", "")
+        reglas.append((r"(?<!\w)" + re.escape(esc(texto)) + fin, url))
+    if e.get("linkedin"):
+        nombre = e["guest"].split()
+        for k in dict.fromkeys([len(nombre), 2, 1]):  # entero o, si el texto lo acorta, nombre y apellido o solo nombre
+            n_re = r"\s+".join(map(re.escape, nombre[:k])) + fin
+            reglas += [(r"(?<=Invitad[oa]: )" + n_re, e["linkedin"]), (r"(?<!\w)" + n_re, e["linkedin"])]
+    if e["youtube"]:
+        reglas.append((r"(?<=en )los comentarios" + fin, f'https://www.youtube.com/watch?v={e["youtube"]}'))
+    reglas.append((r"(?<=Presentador: )" + re.escape(CFG["host_full"]) + fin, f"{rel}index.html#sobre-mi"))
+
+    trozos = re.split(r"(<a\b.*?</a>|<[^>]+>)", cuerpo, flags=re.S)
+    vistos = {u.rstrip("/") for u in re.findall(r'<a href="([^"]+)"', cuerpo)}
+    n = len(vistos)
+    for patron, destino in reglas:
+        otra = True
+        while otra and n < MAX_ENLACES:
+            otra = False
+            for i, m in [(i, m) for i, t in enumerate(trozos) if not t.startswith("<") for m in re.finditer(patron, t)]:
+                url = html.unescape(destino(m)) if callable(destino) else destino
+                if not url or esc(url).rstrip("/") in vistos:
+                    continue
+                fuera = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+                t = trozos[i]
+                trozos[i:i + 1] = [t[:m.start()], f'<a href="{esc(url)}"{fuera}>{m[0]}</a>', t[m.end():]]
+                vistos.add(esc(url).rstrip("/"))
+                n, otra = n + 1, True
+                break
+    return "".join(trozos)
+
+
 def topics_from(desc_html):
     """Los bullets con emoji de la descripción -> [(emoji, texto)]."""
     parts = re.split(r"<br\s*/?>|</p>|</li>", desc_html or "")
@@ -909,7 +969,7 @@ def build_index(show, eps):
     media = lite_yt(latest) if latest["youtube"] else f'<img class="cover" src="{esc(latest["image"])}" alt="">'
     if latest["youtube"]:
         media = media.replace('loading="lazy"', 'fetchpriority="high"')
-    desc = desc_clean(latest["desc_html"]) or f'<p>{esc(latest["summary"])}</p>'
+    desc = enlazar(desc_clean(latest["desc_html"]) or f'<p>{esc(latest["summary"])}</p>', latest, eps)
     num_label = f"Episodio #{latest['num']}" if latest["num"] is not None else ""
     used = [s for s in CFG["sectores"] if any(e["sector"] == s["slug"] for e in eps)]
     chips = '<button class="fchip on" data-f="">Todos</button>' + "".join(
@@ -1045,6 +1105,7 @@ def build_episode(e, eps, show):
     crumbs = f'<nav class="crumbs" aria-label="Migas de pan"><a href="{rel}index.html">Inicio</a> › <a href="{rel}index.html#episodios">Episodios</a>' + \
              (f' › <a href="{rel}temas/{sector["slug"]}/index.html">{esc(sector["nombre"])}</a>' if sector else "") + f' › <span>#{e["num"]}</span></nav>'
     meta = " · ".join(x for x in [fecha(e["date"]), duracion(e["duration"])] if x)
+    texto = enlazar(desc_clean(e["desc_html"], bool(e["topics"]), bool(e.get("chapters")), True) or f"<p>{esc(e['summary'])}</p>", e, eps, rel)
     body = f"""
 <article class="ep-page">
   <div class="wrap">
@@ -1064,7 +1125,7 @@ def build_episode(e, eps, show):
       <div class="ep-main prose">
         {minutos_html(e)}
         <h2>De qué hablamos</h2>
-        <div class="ep-desc-body">{desc_clean(e['desc_html'], bool(e['topics']), bool(e.get('chapters')), True) or f"<p>{esc(e['summary'])}</p>"}</div>
+        <div class="ep-desc-body">{texto}</div>
         {topics_html}
         {chapters_html}
         {faq_html}

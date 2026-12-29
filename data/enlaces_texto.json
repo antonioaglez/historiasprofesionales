@@ -1,0 +1,10 @@
+{
+ "_info": "Enlaces a mano dentro de «De qué hablamos», por número de episodio: \"texto tal como aparece\": \"dirección\". Solo proyectos propios del invitado (su marca, su libro, la entidad que preside) otro episodio («episodio:N») o «linkedin» si el texto llama al invitado de otra forma que el título. Nada de empresas conocidas. El LinkedIn del invitado, los perfiles con @, las direcciones web y «los comentarios» se enlazan solos (función enlazar de build.py), con un máximo de 4 enlaces por episodio.",
+ "8": {"Violeta": "episodio:12"},
+ "11": {"Nice Hand": "https://nicehandbrand.com/"},
+ "12": {"Violeta": "episodio:8"},
+ "14": {"Santiago D. Millón": "linkedin"},
+ "18": {"Fundación para el Avance de la Libertad": "https://fundalib.org/"},
+ "25": {"Hiroshima: testimonios de los últimos supervivientes": "https://www.kailas.es/libros/periodismo/hiroshima-80-aniversario-con-fotografias-en-color/"},
+ "26": {"European Payments Council": "https://www.europeanpaymentscouncil.eu/"}
+}
