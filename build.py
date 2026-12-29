@@ -968,6 +968,29 @@ def build_index(show, eps):
 
 
 # ---------------------------------------------------------------- página de episodio
+def minutos_html(e):
+    """Sección «Minutos de gloria»: frase literal del invitado y minuto del vídeo -> data/minutos.json."""
+    path = os.path.join(ROOT, "data", "minutos.json")
+    m = json.load(open(path, encoding="utf-8")).get(str(e["num"])) if os.path.exists(path) else None
+    if not m:
+        return ""
+    antes = f'<p class="mg-antes">{esc(m["antes"])}</p>' if m.get("antes") else ""
+    frases = "".join(f'<p class="mg-frase{" mg-larga" if len(f) > 130 else ""}">«{esc(f)}»</p>' for f in m["frases"])
+    link = ""
+    if e["youtube"]:
+        seg = 0
+        for p in m["minuto"].split(":"):
+            seg = seg * 60 + int(p)
+        link = (f'<a class="mg-link" href="https://www.youtube.com/watch?v={e["youtube"]}&amp;t={seg}s" target="_blank" rel="noopener"'
+                f' data-goatcounter-click="minutos-ep{e["num"]}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"'
+                f' aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Escúchalo en el {esc(m["minuto"])}</a>')
+    fuente = (f'<a class="mg-fuente" href="{esc(m["enlace"][1])}" target="_blank" rel="noopener">{esc(m["enlace"][0])}</a>'
+              if m.get("enlace") else "")
+    return (f'<section class="mg" aria-labelledby="mg-t"><p class="mg-k">La sección final del pódcast</p><h2 id="mg-t">Minutos de gloria</h2>'
+            f'<p class="mg-intro">Cada invitado cierra la entrevista con una reflexión. Esta es la de {esc(m["nombre"])}:</p>'
+            f'{antes}{frases}{link}{fuente}</section>')
+
+
 def build_episode(e, eps, show):
     rel = "../../"
     others = [x for x in eps if x is not e and x["num"] is not None]
@@ -1029,6 +1052,7 @@ def build_episode(e, eps, show):
     </div>
     <div class="ep-cols">
       <div class="ep-main prose">
+        {minutos_html(e)}
         <h2>De qué hablamos</h2>
         <div class="ep-desc-body">{desc_clean(e['desc_html'], bool(e['topics']), bool(e.get('chapters')), True) or f"<p>{esc(e['summary'])}</p>"}</div>
         {topics_html}
