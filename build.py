@@ -1057,7 +1057,7 @@ def minutos_html(e):
     fuente = (f'<a class="mg-fuente" href="{esc(m["enlace"][1])}" target="_blank" rel="noopener">{esc(m["enlace"][0])}</a>'
               if m.get("enlace") else "")
     return (f'<section class="mg" aria-labelledby="mg-t"><p class="mg-k">La sección final del pódcast</p><h2 id="mg-t">Minutos de gloria</h2>'
-            f'<p class="mg-intro">Cada invitado cierra la entrevista con una reflexión. Esta es la de {esc(m["nombre"])}:</p>'
+            f'<p class="mg-intro">Cada invitado cierra la entrevista con una reflexión. Esta es la de {esc(m["nombre"])}{"." if antes else ":"}</p>'
             f'{antes}{frases}{link}{fuente}</section>')
 
 
