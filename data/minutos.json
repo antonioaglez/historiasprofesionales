@@ -29,5 +29,6 @@
  "28": {"nombre": "María José", "frases": ["Si yo te dijera, Antonio, que hay un tratamiento que usándolo aumenta tu supervivencia un 25 %, disminuye tu asistencia a urgencias un 30 % y disminuye tu mortalidad un 25 %, ¿tú te lo tomarías?", "Ese tratamiento es tener al mismo médico de familia durante 15 años seguidos."], "minuto": "48:34", "enlace": ["Ver el estudio (en inglés)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8510690"]},
  "29": {"nombre": "Carlos", "frases": ["Es muy importante tener una familia, estar unidos, quererse, apoyarse."], "minuto": "2:19:12"},
  "30": {"nombre": "Francesca", "frases": ["Hacer las cosas con calma, con tranquilidad."], "minuto": "1:10:40"},
- "31": {"nombre": "Rodrigo", "frases": ["Al final uno valora el camino a base de lo que te ha costado."], "minuto": "1:05:45"}
+ "31": {"nombre": "Rodrigo", "frases": ["Al final uno valora el camino a base de lo que te ha costado."], "minuto": "1:05:45"},
+ "32": {"nombre": "Carmen", "antes": "Sobre lo que hay detrás de cada trabajo:", "frases": ["No juzgar a lo mejor los puestos de trabajo de primeras y saber ver que hay un trabajo, hay un esfuerzo, hay un tiempo."], "minuto": "58:34"}
 }
