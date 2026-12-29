@@ -692,14 +692,14 @@ def proximo_html():
 # Invitados de la escalera de la portada, de abajo arriba: (episodio, gancho, puesto, nombre, ancho y alto de la foto).
 # En móvil solo salen los cinco primeros. Fotos recortadas, sin fondo, en assets/gente/N.webp.
 ESCALERA = [
-    (31, "¿Hacienda nos roba?", "Agente de Hacienda", "Rodrigo Zayas", 480, 374),
-    (21, "El mejor orador del mundo en español", "Campeón mundial de oratoria", "Alberto García", 480, 434),
-    (3, "Lo que no ves en un avión", "Azafata de vuelo", "Sarah Espejo", 463, 440),
-    (13, "Del Real Madrid Castilla al software", "Ingeniero de software", "Gorka Zabarte", 472, 440),
-    (22, "El cura del pádel", "Sacerdote", "Andrés González", 400, 440),
-    (28, "Ser médico de cabecera, por dentro", "Médica de familia", "M. José López", 391, 440),
-    (29, "Vivir en una plataforma petrolífera", "Supervisor en alta mar", "Carlos Carrión", 453, 440),
-    (26, "¿Quién decide cómo pagas en Europa?", "Presidente del Consejo Europeo de Pagos", "Javier Santamaría", 451, 440),
+    (31, "¿Hacienda nos roba?", "Agente de Hacienda", "Rodrigo Zayas", 396, 440),
+    (21, "El mejor orador del mundo en español", "Campeón mundial de oratoria", "Alberto García", 446, 440),
+    (3, "Lo que no ves en un avión", "Azafata de vuelo", "Sarah Espejo", 423, 440),
+    (13, "Del Real Madrid Castilla al software", "Ingeniero de software", "Gorka Zabarte", 421, 440),
+    (22, "El cura del pádel", "Sacerdote", "Andrés González", 422, 440),
+    (28, "Ser médico de cabecera, por dentro", "Médica de familia", "M. José López", 297, 440),
+    (29, "Vivir en una plataforma petrolífera", "Supervisor en alta mar", "Carlos Carrión", 474, 440),
+    (26, "¿Quién decide cómo pagas en Europa?", "Presidente del Consejo Europeo de Pagos", "Javier Santamaría", 480, 440),
 ]
 
 
