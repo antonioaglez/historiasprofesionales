@@ -180,7 +180,12 @@ def fetch_ivoox():
     """Episodios en iVoox leyendo las páginas del pódcast."""
     out = {}
     for page in range(1, 8):
-        html_ = fetch(CFG["ivoox_pages"].format(page)).decode("utf-8", "ignore")
+        try:
+            html_ = fetch(CFG["ivoox_pages"].format(page)).decode("utf-8", "ignore")
+        except Exception:
+            if not out:
+                raise
+            break  # detrás de la última página iVoox da un 404: vale lo leído hasta ahí
         hits = re.findall(r"ivoox\.com/episodio-(\d+)-[a-z0-9-]*?_rf_(\d+)_1\.html", html_)
         hits += re.findall(r"ivoox\.com/[a-z0-9-]*?-ep-(\d+)_rf_(\d+)_1\.html", html_)
         # Títulos nuevos («gancho | Nombre - #N» o «· Ep. N»): el número va en el texto, no en la URL
