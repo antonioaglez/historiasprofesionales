@@ -5,6 +5,11 @@
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const lim = x => Math.min(1, Math.max(0, x));
 
+  /* Con el dedo o el ratón no se dibuja el recuadro de foco; con el teclado, sí. Al cerrar la ventana, app.js devuelve
+     el foco a la foto, y el iPhone lo pinta como si se navegara con teclado. */
+  addEventListener('pointerdown', () => raiz.classList.add('toque'), true);
+  addEventListener('keydown', e => { if (e.isTrusted) raiz.classList.remove('toque'); }, true);
+
   /* ---------- La escalera de invitados ---------- */
   const fila = $('.g-fila'), quien = $('.g-quien');
   if (fila) {
@@ -17,12 +22,13 @@
     let tomado = false;
     const sola = a => { tomado = true; gente.forEach(x => { x.classList.toggle('luz', x === a); x.classList.toggle('sola', x === a); }); fila.classList.add('apagada', 'lista'); di(a); };
     const todas = () => gente.forEach(x => { x.classList.add('luz'); x.classList.remove('sola'); });
+    const suelta = () => { if (tomado || !mv) todas(); };
     gente.forEach(a => {
       a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sola(a); });
-      a.addEventListener('focus', () => { if (a.matches(':focus-visible')) sola(a); });
-      a.addEventListener('blur', todas);
+      a.addEventListener('focus', () => { if (a.matches(':focus-visible') && !raiz.classList.contains('toque')) sola(a); });
+      a.addEventListener('blur', suelta);
     });
-    fila.addEventListener('pointerleave', todas);
+    fila.addEventListener('pointerleave', suelta);
     if (!mv) di(gente[0]);
     else {
       fila.classList.add('apagada', 'fuera');

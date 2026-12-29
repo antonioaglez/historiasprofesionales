@@ -45,6 +45,7 @@
 .g-col:first-child::before{height:calc(var(--paso) + 4px)}
 .gente .persona{pointer-events:auto;z-index:calc(-1 - var(--i));position:absolute;bottom:100%;left:50%;width:auto;height:var(--alto);transform:translateX(-50%);margin-bottom:4px;background:none;border:0;border-radius:0;overflow:visible;display:block;clip-path:inset(-20% -20% 0 -20%)}
 .gente .persona:focus-visible{outline:2px solid var(--orange);outline-offset:-2px;transform:translateX(-50%)}
+.toque :is(.card-btn,.gente .persona,.modal-x):focus-visible{outline:none}
 .fig{display:block;position:relative;height:100%;transition:transform .5s var(--sale);transform-origin:bottom}
 .fig i{position:absolute;inset:0;background:#49301f;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .fig img{position:relative;width:auto;height:100%;max-width:none;transition:opacity .5s ease}
