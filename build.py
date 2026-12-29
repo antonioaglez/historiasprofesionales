@@ -584,9 +584,10 @@ def platform_buttons():
 
 
 def ep_links(e):
-    """Solo plataformas donde se conoce el enlace del episodio."""
-    return [{"id": p["id"], "name": p["name"], "url": e["links"][p["id"]]}
-            for p in CFG["platforms"] if e["links"].get(p["id"])]
+    """Solo plataformas donde se conoce el enlace del episodio. Excepción (Toni, 29 dic 2026): Amazon Music no deja
+    leer sus enlaces, así que sin enlace directo el botón lleva a la página del pódcast."""
+    urls = {p["id"]: e["links"].get(p["id"]) or (p["url"] if p["id"] == "amazonmusic" else "") for p in CFG["platforms"]}
+    return [{"id": p["id"], "name": p["name"], "url": urls[p["id"]]} for p in CFG["platforms"] if urls[p["id"]]]
 
 
 def episode_buttons(e):
