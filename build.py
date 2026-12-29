@@ -692,7 +692,7 @@ def proximo_html():
 # Invitados de la escalera de la portada, de abajo arriba: (episodio, gancho, puesto, nombre, ancho y alto de la foto).
 # En móvil solo salen los cinco primeros. Fotos recortadas, sin fondo, en assets/gente/N.webp.
 ESCALERA = [
-    (31, "¿Hacienda nos roba?", "Agente de Hacienda", "Rodrigo Zayas", 396, 440),
+    (31, "¿Hacienda nos roba?", "Agente de Hacienda", "Rodrigo Zayas", 500, 440),
     (21, "El mejor orador del mundo en español", "Campeón mundial de oratoria", "Alberto García", 446, 440),
     (3, "Lo que no ves en un avión", "Azafata de vuelo", "Sarah Espejo", 423, 440),
     (13, "Del Real Madrid Castilla al software", "Ingeniero de software", "Gorka Zabarte", 421, 440),
