@@ -27,9 +27,18 @@
     else {
       fila.classList.add('apagada', 'fuera');
       const ver = gente.filter(x => x.offsetParent);
-      new IntersectionObserver((l, o) => {
-        if (!l.some(x => x.isIntersecting)) return; o.disconnect(); fila.classList.remove('fuera');
-        ver.forEach((a, i) => setTimeout(() => { if (tomado) return; a.classList.add('luz'); di(a); if (i === ver.length - 1) { todas(); fila.classList.add('lista'); } }, 900 + i * 430));
+      /* Cada invitado se queda lo que se tarda en leer su texto. Si la franja sale de la pantalla, espera. */
+      const lee = a => 1100 + 45 * (a.dataset.o.length + a.dataset.g.length);
+      let n = 0, reloj = 0;
+      const paso = () => {
+        if (tomado) return;
+        if (n === ver.length) { todas(); fila.classList.add('lista'); return; }
+        const a = ver[n]; a.classList.add('luz'); di(a);
+        reloj = setTimeout(() => { n++; paso(); }, n === ver.length - 1 ? 700 : lee(a));
+      };
+      new IntersectionObserver(l => {
+        clearTimeout(reloj); if (tomado || n >= ver.length || l[l.length - 1].intersectionRatio < .3) return;
+        const primera = fila.classList.contains('fuera'); fila.classList.remove('fuera'); reloj = setTimeout(paso, primera ? 900 : 0);
       }, { threshold: .3 }).observe(fila);
     }
   }
