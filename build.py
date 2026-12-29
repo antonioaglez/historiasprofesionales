@@ -289,6 +289,7 @@ def srt_to_paragraphs(srt):
 LINK_LINE = re.compile(r"(https?://|lnkd\.in|Episodio \d+ en |Redes del P[oó]dcast|LinkedIn de )", re.I)
 # Spotify a veces pega en un solo párrafo el texto y los enlaces: aquí empiezan los enlaces
 LINK_START = re.compile(r"(?:<\w+[^>]*>\s*)*(?:LinkedIn de [^<:]{1,60}:|Redes del P[oó]dcast)", re.I)
+AVISO_WEB = re.compile(r"Transcripción completa.*la web del p[oó]dcast", re.I)  # sobra en la propia web
 TOPIC_MAX = 300  # un «bullet» más largo es un párrafo entero que empieza con emoji
 
 
@@ -311,7 +312,7 @@ def separar_parrafos(s):
     return re.sub(r"(?<=[a-záéíóúñ0-9);][.!?])(?=(?:<\w+>)?[A-ZÁÉÍÓÚÑ¿¡🎧])", "</p><p>", s)
 
 
-def desc_clean(desc_html, drop_topics=False, drop_chapters=False):
+def desc_clean(desc_html, drop_topics=False, drop_chapters=False, drop_aviso=False):
     """Quita de la descripción las líneas de enlaces a plataformas (ya están en los botones)
     y, si se pide, los bullets con emoji (se muestran aparte como temas clave)."""
     out = []
@@ -331,6 +332,8 @@ def desc_clean(desc_html, drop_topics=False, drop_chapters=False):
                 if not s:
                     continue
                 t = text_of(s)
+            if drop_aviso and AVISO_WEB.search(t):
+                continue
             if drop_chapters and (CHAP_RE.match(t) or (CHAP_HEAD.search(t) and len(t) < 20)):
                 continue
             if drop_topics and len(t) <= TOPIC_MAX and (re.match(r"^[^\w\s¿¡\"'(«]{1,3}\s", t) and not t[:1].isascii()):
@@ -351,7 +354,7 @@ def topics_from(desc_html):
     out = []
     for p in parts:
         t = text_of(p)
-        if len(t) < 25:
+        if len(t) < 25 or AVISO_WEB.search(t):
             continue
         m = re.match(r"^([^\w\s¿¡\"'(«]{1,3})\s*(.+)$", t)
         if m and len(t) <= TOPIC_MAX and not m.group(1).isascii() and not LINK_LINE.search(t):
@@ -1026,7 +1029,7 @@ def build_episode(e, eps, show):
     <div class="ep-cols">
       <div class="ep-main prose">
         <h2>De qué hablamos</h2>
-        <div class="ep-desc-body">{desc_clean(e['desc_html'], bool(e['topics']), bool(e.get('chapters'))) or f"<p>{esc(e['summary'])}</p>"}</div>
+        <div class="ep-desc-body">{desc_clean(e['desc_html'], bool(e['topics']), bool(e.get('chapters')), True) or f"<p>{esc(e['summary'])}</p>"}</div>
         {topics_html}
         {chapters_html}
         {faq_html}
