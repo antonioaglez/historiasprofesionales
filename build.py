@@ -308,7 +308,7 @@ def separar_parrafos(s):
     if len(text_of(s)) <= TOPIC_MAX:
         return s
     s = re.sub(r"^[^\w<]*Episodio \d+ ya disponible!\s*", "", s)
-    return re.sub(r"(?<=[a-záéíóúñ0-9)][.!?])(?=(?:<\w+>)?[A-ZÁÉÍÓÚÑ¿¡🎧])", "</p><p>", s)
+    return re.sub(r"(?<=[a-záéíóúñ0-9);][.!?])(?=(?:<\w+>)?[A-ZÁÉÍÓÚÑ¿¡🎧])", "</p><p>", s)
 
 
 def desc_clean(desc_html, drop_topics=False, drop_chapters=False):
@@ -316,8 +316,10 @@ def desc_clean(desc_html, drop_topics=False, drop_chapters=False):
     y, si se pide, los bullets con emoji (se muestran aparte como temas clave)."""
     out = []
     for p in re.findall(r"<p>.*?</p>|[^<]+|<(?!p>)[^>]*>", desc_html or "", re.S):
-        if not p.startswith("<p>"):
-            out.append(p); continue
+        if not p.startswith("<p>"):  # Ep. 3 y 10: el texto llega sin <p>
+            if len(text_of(p)) < 60:
+                out.append(p); continue
+            p = f"<p>{p}</p>"
         segs = re.split(r"(<br\s*/?>)", p[3:-4])
         keep = []
         for s in segs:
