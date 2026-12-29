@@ -286,7 +286,29 @@ def srt_to_paragraphs(srt):
     return paras
 
 
-LINK_LINE = re.compile(r"(https?://|lnkd\.in|Episodio \d+ en |Redes del Podcast|LinkedIn de )", re.I)
+LINK_LINE = re.compile(r"(https?://|lnkd\.in|Episodio \d+ en |Redes del P[oó]dcast|LinkedIn de )", re.I)
+# Spotify a veces pega en un solo párrafo el texto y los enlaces: aquí empiezan los enlaces
+LINK_START = re.compile(r"(?:<\w+[^>]*>\s*)*(?:LinkedIn de [^<:]{1,60}:|Redes del P[oó]dcast)", re.I)
+TOPIC_MAX = 300  # un «bullet» más largo es un párrafo entero que empieza con emoji
+
+
+def texto_antes_de_enlaces(s):
+    """De un párrafo con texto y enlaces pegados, el texto; vacío si solo son enlaces."""
+    m = LINK_START.search(s)
+    head = s[:m.start()].rstrip() if m else ""
+    if len(text_of(head)) < 60:
+        return ""
+    for tag in ("strong", "b", "em", "i", "a"):  # cierra lo que el corte haya dejado abierto
+        head += f"</{tag}>" * (len(re.findall(rf"<{tag}[ >]", head)) - head.count(f"</{tag}>"))
+    return head
+
+
+def separar_parrafos(s):
+    """Devuelve los saltos que Spotify se come («…IBEX 35.En este episodio…») en párrafos largos."""
+    if len(text_of(s)) <= TOPIC_MAX:
+        return s
+    s = re.sub(r"^[^\w<]*Episodio \d+ ya disponible!\s*", "", s)
+    return re.sub(r"(?<=[a-záéíóúñ0-9)][.!?])(?=(?:<\w+>)?[A-ZÁÉÍÓÚÑ¿¡🎧])", "</p><p>", s)
 
 
 def desc_clean(desc_html, drop_topics=False, drop_chapters=False):
@@ -303,14 +325,17 @@ def desc_clean(desc_html, drop_topics=False, drop_chapters=False):
                 keep.append(s); continue
             t = text_of(s)
             if LINK_LINE.search(t):
-                continue
+                s = texto_antes_de_enlaces(s)
+                if not s:
+                    continue
+                t = text_of(s)
             if drop_chapters and (CHAP_RE.match(t) or (CHAP_HEAD.search(t) and len(t) < 20)):
                 continue
-            if drop_topics and (re.match(r"^[^\w\s¿¡\"'(«]{1,3}\s", t) and not t[:1].isascii()):
+            if drop_topics and len(t) <= TOPIC_MAX and (re.match(r"^[^\w\s¿¡\"'(«]{1,3}\s", t) and not t[:1].isascii()):
                 continue
             if drop_topics and re.search(r"profundizamos en:?\s*$", t, re.I):
                 continue
-            keep.append(s)
+            keep.append(separar_parrafos(s))
         inner = re.sub(r"^(\s*<br\s*/?>\s*)+|(\s*<br\s*/?>\s*)+$", "", "".join(keep))
         inner = re.sub(r"(<br\s*/?>\s*){2,}", "<br>", inner)
         if text_of(inner):
@@ -327,7 +352,7 @@ def topics_from(desc_html):
         if len(t) < 25:
             continue
         m = re.match(r"^([^\w\s¿¡\"'(«]{1,3})\s*(.+)$", t)
-        if m and not m.group(1).isascii() and not LINK_LINE.search(t):
+        if m and len(t) <= TOPIC_MAX and not m.group(1).isascii() and not LINK_LINE.search(t):
             out.append((m.group(1), m.group(2)))
     return out[:6]
 
