@@ -109,7 +109,7 @@ def corregir_erratas(num, t):
     for mal, bien in pares:
         patron = r"(?:\s|&nbsp;|\u00a0)+".join(re.escape(p) for p in mal.split())
         t = re.sub(patron, lambda m: bien, t)
-    return t
+    return re.sub(r"(?:\s|&nbsp;|\u00a0)+,", ",", t)  # espacio de más delante de una coma
 
 
 def parse_rss(xml_bytes):
