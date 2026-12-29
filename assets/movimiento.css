@@ -37,7 +37,7 @@
 
 /* ---- La escalera: siluetas a oscuras y, al encenderse la luz, la persona ---- */
 .strip{overflow-x:clip}
-.gente{--alto:172px;--paso:19px;position:relative;padding-top:34px;isolation:isolate}
+.gente{--alto:172px;--paso:19px;position:relative;padding-top:66px;isolation:isolate}
 .g-fila{display:grid;grid-template-columns:repeat(8,1fr);height:calc(var(--alto) + var(--paso)*8);align-items:end}
 .g-fila{pointer-events:none}
 .g-col{position:relative;background:var(--bg2);height:calc(var(--paso)*(var(--i) + 1));border-top:4px solid var(--cream)}
@@ -51,7 +51,7 @@
 .mv .persona:not(.luz) .fig img,.apagada .persona:not(.luz) .fig img{opacity:0}
 .gente .persona.sola .fig{transform:scale(1.07)}
 .g-quien{position:absolute;left:24px;top:38px;margin:0;max-width:52%;z-index:2;pointer-events:none}
-.g-quien b{display:block;font:400 clamp(1.25rem,2.4vw,1.95rem)/1.08 var(--display);color:var(--cream)}
+.g-quien b{display:block;text-wrap:balance;font:400 clamp(1.25rem,2.4vw,1.95rem)/1.08 var(--display);color:var(--cream)}
 .g-quien span{display:block;color:var(--soft);margin-top:6px}
 .g-quien.cambia>*{animation:sube .45s var(--sale)}
 .mv .g-fila.fuera .g-col{border-color:transparent}.mv .g-fila.fuera .g-col::before{transform:scaleY(0)}.mv .g-fila.fuera .fig{transform:translateY(100%)}
@@ -105,9 +105,9 @@ html.ventana .modal-box{view-transition-name:caja;animation:none}html.ventana .m
 .mv .faq summary::after{transition:transform .35s var(--sale)}
 
 @media (max-width:720px){
-  .gente{--alto:112px;--paso:13px;padding-top:88px}
+  .gente{--alto:112px;--paso:13px;padding-top:112px}
   .g-fila{grid-template-columns:repeat(5,1fr);height:calc(var(--alto) + var(--paso)*5)}
   .g-col:nth-child(n+6){display:none}
   .g-quien{top:24px;max-width:calc(100% - 48px)}
 }
-@media (min-width:721px) and (max-width:1000px){.gente{--alto:136px}}
+@media (min-width:721px) and (max-width:1000px){.gente{--alto:136px;padding-top:112px}}

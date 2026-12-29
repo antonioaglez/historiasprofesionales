@@ -6,7 +6,7 @@ Uso:
   python build.py                      # descarga RSS y YouTube, genera _site/
   python build.py --rss-file f.xml --yt-file y.xml   # usa archivos locales (pruebas)
 """
-import argparse, datetime as dt, html, json, os, re, shutil, sys, urllib.request
+import argparse, datetime as dt, hashlib, html, json, os, re, shutil, sys, urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
@@ -424,6 +424,12 @@ def abs_url(path):
     return s + path if s else ""
 
 
+def version(nombre):
+    """Huella del archivo para «?v=»: cambia al cambiar el archivo, así nadie ve una página nueva con estilos viejos."""
+    with open(os.path.join(ROOT, "assets", nombre), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:8]
+
+
 def page(title, desc, body, rel="", og_image="", path="", extra_head="", ld=None, home=False):
     def nav_href(anchor):
         return f"#{anchor}" if home else f"{rel}index.html#{anchor}"
@@ -467,9 +473,9 @@ def page(title, desc, body, rel="", og_image="", path="", extra_head="", ld=None
 <link rel="alternate" type="application/rss+xml" title="{esc(CFG['site_name'])}" href="{esc(CFG['rss_url'])}">
 <link rel="preload" href="{rel}assets/fonts/bowlby-one-sc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{rel}assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel}assets/style.css">
+<link rel="stylesheet" href="{rel}assets/style.css?v={version("style.css")}">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mv')</script>
-<link rel="stylesheet" href="{rel}assets/movimiento.css">
+<link rel="stylesheet" href="{rel}assets/movimiento.css?v={version("movimiento.css")}">
 {extra_head}{lds}{stats}
 </head>
 <body>
@@ -499,8 +505,8 @@ def page(title, desc, body, rel="", og_image="", path="", extra_head="", ld=None
   </div>
   <div class="wrap foot-base"><span>© {year} {esc(CFG['site_name'])} · <a href="{rel}privacidad/index.html">Privacidad</a> · <a href="{rel}aviso-legal/index.html">Aviso legal</a></span><span class="socials">{socials}</span></div>
 </footer>
-<script src="{rel}assets/app.js" defer></script>
-<script src="{rel}assets/movimiento.js" defer></script>
+<script src="{rel}assets/app.js?v={version("app.js")}" defer></script>
+<script src="{rel}assets/movimiento.js?v={version("movimiento.js")}" defer></script>
 </body>
 </html>
 """
@@ -683,27 +689,31 @@ def proximo_html():
             f'<span class="next-cta">¿Qué le preguntarías?{link}</span></div></div>')
 
 
-# Invitados de la escalera de la portada, de abajo arriba: (episodio, oficio, ancho y alto de assets/gente/N.webp).
-# En móvil solo salen los cinco primeros. Las fotos van recortadas, sin fondo.
+# Invitados de la escalera de la portada, de abajo arriba: (episodio, gancho, puesto, nombre, ancho y alto de la foto).
+# En móvil solo salen los cinco primeros. Fotos recortadas, sin fondo, en assets/gente/N.webp.
 ESCALERA = [
-    (29, "Supervisor de plataforma petrolífera", 453, 440), (30, "Fisioterapeuta de suelo pélvico", 406, 440),
-    (20, "Mago", 480, 358), (10, "Arquitecta", 374, 440), (16, "Dueño de un bar", 382, 440),
-    (22, "El cura del pádel", 400, 440), (26, "Presidente del Consejo Europeo de Pagos", 451, 440),
-    (27, "Ingeniera biomédica", 464, 440),
+    (31, "¿Hacienda nos roba?", "Agente de Hacienda", "Rodrigo Zayas", 480, 374),
+    (21, "El mejor orador del mundo en español", "Campeón mundial de oratoria", "Alberto García", 480, 434),
+    (3, "Lo que no ves en un avión", "Azafata de vuelo", "Sarah Espejo", 463, 440),
+    (13, "Del Real Madrid Castilla al software", "Ingeniero de software", "Gorka Zabarte", 472, 440),
+    (22, "El cura del pádel", "Sacerdote", "Andrés González", 400, 440),
+    (28, "Ser médico de cabecera, por dentro", "Médica de familia", "M. José López", 391, 440),
+    (29, "Vivir en una plataforma petrolífera", "Supervisor en alta mar", "Carlos Carrión", 453, 440),
+    (26, "¿Quién decide cómo pagas en Europa?", "Presidente del Consejo Europeo de Pagos", "Javier Santamaría", 451, 440),
 ]
 
 
 def escalera_html(eps):
     por_num = {str(e["num"]): e for e in eps}
     out = []
-    for n, oficio, ancho, alto in ESCALERA:
+    for n, gancho, puesto, nombre, ancho, alto in ESCALERA:
         e = por_num.get(str(n))
-        if not e:
-            continue
         foto = f"assets/gente/{n}.webp"
+        if not e or not os.path.exists(os.path.join(ROOT, foto)):
+            continue
         out.append(
             f'<div class="g-col" style="--i:{len(out)}"><a class="card-btn persona" href="episodios/{e["slug"]}/index.html" data-ep="{e["slug"]}"'
-            f' data-o="{esc(oficio)}" data-g="{esc(e["guest"])}, episodio {n}" aria-label="{esc(oficio)}: {esc(e["guest"])}, episodio {n}">'
+            f' data-o="{esc(gancho)}" data-g="{esc(puesto)} · {esc(nombre)}" aria-label="{esc(gancho)} {esc(puesto)}: {esc(nombre)}, episodio {n}">'
             f'<span class="fig"><i style="-webkit-mask-image:url({foto});mask-image:url({foto})"></i>'
             f'<img src="{foto}" alt="" width="{ancho}" height="{alto}" loading="lazy"></span></a></div>')
     if not out:
