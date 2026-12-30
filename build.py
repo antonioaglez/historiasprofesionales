@@ -221,7 +221,7 @@ def duracion(s):
             parts.insert(0, 0)
         secs = parts[0] * 3600 + parts[1] * 60 + parts[2]
     h, m = secs // 3600, (secs % 3600) // 60
-    return f"{h} h {m} min" if h else f"{m} min"
+    return (f"{h} h {m} min" if m else f"{h} h") if h else f"{m} min"
 
 
 def dur_secs(s):
@@ -991,6 +991,7 @@ def build_index(show, eps):
   <div class="wrap hero-in">
     <div class="hero-text">
       <h1><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Historias Profesionales, pódcast de entrevistas sobre profesiones. </span>Último episodio</h1>
+      {f'<p class="gancho">{esc(latest["gancho"])}</p>' if latest.get("gancho") else ''}
       <p class="hero-guest"><span class="hero-num">{esc(num_label)}</span> <a href="episodios/{latest['slug']}/index.html">{esc(latest['guest'])}</a></p>
       <p class="hero-role">{esc(latest['role'])} · {esc(fecha(latest['date']))}</p>
     </div>
@@ -1019,7 +1020,7 @@ def build_index(show, eps):
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="sec-title">Todos los episodios</h2><p class="sec-sub">Busca por profesión o filtra por tema</p></div>
-      <label class="search">{icon('search')}<input id="q" type="search" placeholder="Busca una profesión, empresa o tema" aria-label="Buscar episodios"></label>
+      <label class="search">{icon('search')}<input id="q" type="search" placeholder="Profesión, empresa o tema" aria-label="Buscar episodios"></label>
     </div>
     <div class="fchips" role="group" aria-label="Filtrar por tema">{chips}</div>
     <div class="grid collapsed" id="grid">
@@ -1084,13 +1085,15 @@ def build_episode(e, eps, show):
     link_ch = e["youtube"] and e["num"] not in YT_SIN_CAPITULOS
     chapters_html = ""
     if ch:
-        items = "".join(
-            (f'<li><a href="https://www.youtube.com/watch?v={e["youtube"]}&amp;t={a}s" target="_blank" rel="noopener"'
-             f' data-goatcounter-click="capitulo-ep{e["num"]}">'
-             f'<span class="muted">{hms(a)}</span> {esc(t)}</a></li>' if link_ch else
-             f'<li><span class="muted">{hms(a)}</span> {esc(t)}</li>') for a, t in ch)
-        chapters_html = (f'<h2>Capítulos</h2><ol class="chapters" style="list-style:none;padding:0;display:grid;gap:6px">{items}</ol>'
-                         + ('<p class="muted small">Cada capítulo abre el vídeo en YouTube en ese minuto.</p>' if link_ch else ""))
+        items = [
+            f'<li><a href="https://www.youtube.com/watch?v={e["youtube"]}&amp;t={a}s" target="_blank" rel="noopener"'
+            f' data-goatcounter-click="capitulo-ep{e["num"]}"><span class="cap-t">{hms(a)}</span><span>{esc(t)}</span></a></li>' if link_ch else
+            f'<li><span class="cap-t">{hms(a)}</span><span>{esc(t)}</span></li>' for a, t in ch]
+        n = 8 if len(items) > 11 else len(items)
+        resto = (f'<details class="cap-mas"><summary>Ver los {len(items)} capítulos</summary><ol class="chapters">{"".join(items[n:])}</ol></details>'
+                 if items[n:] else "")
+        chapters_html = (f'<h2>Capítulos</h2>' + ('<p class="muted small">Cada capítulo abre el vídeo en YouTube en ese minuto.</p>' if link_ch else "")
+                         + f'<ol class="chapters">{"".join(items[:n])}</ol>{resto}')
     faq = e.get("faq") or []
     faq_html = ""
     if faq:
@@ -1112,6 +1115,9 @@ def build_episode(e, eps, show):
              (f' › <a href="{rel}temas/{sector["slug"]}/index.html">{esc(sector["nombre"])}</a>' if sector else "") + f' › <span>#{e["num"]}</span></nav>'
     meta = " · ".join(x for x in [fecha(e["date"]), duracion(e["duration"])] if x)
     texto = enlazar(desc_clean(e["desc_html"], bool(e["topics"]), bool(e.get("chapters")), True) or f"<p>{esc(e['summary'])}</p>", e, eps, rel)
+    if topics and ":</p>" in texto:  # «…las cuestiones que más debate generan:»: los temas van ahí, no aparte
+        texto = texto.replace(":</p>", f':</p><ul class="topics">{topics}</ul>', 1)
+        topics_html = ""
     body = f"""
 <article class="ep-page">
   <div class="wrap">
@@ -1121,6 +1127,7 @@ def build_episode(e, eps, show):
         <p class="eyebrow">Episodio #{e['num']}</p>
         <h1 class="ep-h1">{esc(e['guest'])}<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, {esc(role_base(e['role']) or e['role'])}</span></h1>
         <p class="hero-role">{esc(e['role'])}</p>
+        {f'<p class="gancho">{esc(e["gancho"])}</p>' if e.get("gancho") else ''}
         <p class="muted small">{esc(meta)}</p>
         <p class="plats-label">Escúchalo o míralo en</p>
         <div class="pbtns pbtns-big">{episode_buttons(e)}</div>
@@ -1355,6 +1362,8 @@ def main():
             epi[k] = {**epi.get(k, {}), "invitado": e["guest"], "rol": e["role"]}
         elif k in epi:
             e["title_plataforma"] = e["title"]
+            m = re.match(r"(?!Episodio\b)(.{8,}?)\s*\|[^|]*#\d+\s*$", e["title"])  # «gancho | Nombre - #N»
+            e["gancho"] = m[1] if m else ""
             e["guest"], e["role"] = epi[k]["invitado"], epi[k]["rol"]
             e["title"] = f"Episodio #{e['num']} | {e['guest']}" + (f" - {e['role']}" if e["role"] else "")
         else:

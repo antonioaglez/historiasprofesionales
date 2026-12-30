@@ -15,14 +15,14 @@
 .mv .hero h1::after{transform-origin:left;animation:raya .8s var(--sale) .55s backwards}
 .mv .hero-guest,.mv .hero-role,.mv .ep-top .eyebrow,.mv .ep-info>.small{animation:sube .8s var(--sale) .35s backwards}
 .mv .hero-role{animation-delay:.45s}
-.mv .plats-label{animation:sube .7s var(--sale) .5s backwards}
-.mv .pbtns-big .pbtn{animation:sube .7s var(--sale) calc(.55s + var(--k,0)*.07s) backwards}
+.mv .plats-label{animation:sube .45s var(--sale) .15s backwards}
+.mv .pbtns-big .pbtn{animation:sube .45s var(--sale) calc(.15s + var(--k,0)*.03s) backwards}
 .mv .pbtn:nth-child(2){--k:1}.mv .pbtn:nth-child(3){--k:2}.mv .pbtn:nth-child(4){--k:3}.mv .pbtn:nth-child(5){--k:4}
 .mv .lite-yt{transition:transform .5s var(--sale),box-shadow .5s var(--sale)}
 .mv .lite-yt img{animation:acerca 1.8s var(--sale) backwards;transition:transform .9s var(--sale),opacity .3s}
 .mv .lite-yt::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#140a05;opacity:0;animation:luz 1.25s ease-out .1s backwards}
 .mv .lite-yt::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(38% 55% at var(--mx,50%) var(--my,50%),rgba(243,235,221,.2),transparent 70%)}
-.mv .play{z-index:2;animation:boton .6s cubic-bezier(.34,1.5,.5,1) .85s backwards}
+.mv .play{z-index:2;animation:boton .4s cubic-bezier(.34,1.5,.5,1) .15s backwards}
 @media (hover:hover) and (pointer:fine){
   .mv .lite-yt:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.012);box-shadow:0 30px 60px -20px rgba(0,0,0,.65)}
   .mv .lite-yt:hover::after{opacity:1}
@@ -69,14 +69,14 @@
 .mv .card.fuera .card-img{transform:translateY(34px)}
 .mv .card.fuera .card-body{transform:translateY(46px);opacity:0}
 html.filtrando .top{view-transition-name:cabecera}
-::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+::view-transition-group(*){animation-duration:.3s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 
 /* ---- Selector: la portada viaja de la lista a la ventana ---- */
 html.ventana .modal-box{view-transition-name:caja;animation:none}html.ventana .modal-bg{animation:none}
 @keyframes entra-caja{from{opacity:0;transform:translateY(26px) scale(.96)}}@keyframes sale-caja{to{opacity:0;transform:translateY(18px) scale(.97)}}
-::view-transition-new(caja):only-child{animation:entra-caja .45s cubic-bezier(.16,1,.3,1)}
-::view-transition-old(caja):only-child{animation:sale-caja .22s ease-in forwards}
+::view-transition-new(caja):only-child{animation:entra-caja .3s cubic-bezier(.16,1,.3,1)}
+::view-transition-old(caja):only-child{animation:sale-caja .18s ease-out forwards}
 ::view-transition-group(portada){z-index:3}
 ::view-transition-old(portada),::view-transition-new(portada){height:100%;object-fit:cover}
 

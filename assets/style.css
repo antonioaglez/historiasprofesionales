@@ -611,3 +611,20 @@ h1,h2,h3{text-wrap:balance}
 .ep-main .mg .mg-link{display:flex;gap:6px;align-items:center;margin-top:14px;min-height:32px}
 .ep-main .mg .mg-fuente{display:block;margin-top:6px;color:var(--soft);font-weight:600;font-size:.95rem;text-decoration:underline}
 @media (max-width:860px){.mg{padding:22px 20px}.ep-main .mg .mg-frase{font-size:1.25rem}.ep-main .mg .mg-larga{font-size:1.1rem}}
+
+/* ---- El gancho del episodio, tal como está en su título ---- */
+.gancho{font-weight:700;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.3;color:var(--cream);margin:20px 0 0;max-width:30ch;text-wrap:balance}
+.gancho+.hero-guest{margin-top:14px;font-size:1.1rem}
+.ep-info .gancho{margin:14px 0 12px}
+
+/* ---- Capítulos: minuto a la izquierda, título a la derecha ---- */
+.chapters{list-style:none;margin:0;padding:0;max-width:68ch}
+.chapters li{border-bottom:1px solid var(--line-d)}
+.chapters li>a,.chapters li:not(:has(>a)){display:grid;grid-template-columns:4.2em 1fr;padding:11px 0;line-height:1.4}
+.ep-main .chapters a{color:var(--ink);text-decoration:none}
+.cap-t{color:var(--orange-d);font-weight:700;font-variant-numeric:tabular-nums}
+@media (hover:hover){.ep-main .chapters a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}}
+.cap-mas summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;color:var(--orange-d)}
+.cap-mas summary::-webkit-details-marker{display:none}
+.cap-mas summary::after{content:" +"}.cap-mas[open] summary{display:none}
+.ep-desc-body .topics{margin:0 0 1.2em}
