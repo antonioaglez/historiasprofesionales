@@ -628,3 +628,19 @@ h1,h2,h3{text-wrap:balance}
 .cap-mas summary::-webkit-details-marker{display:none}
 .cap-mas summary::after{content:" +"}.cap-mas[open] summary{display:none}
 .ep-desc-body .topics{margin:0 0 1.2em}
+
+/* ---- YouTube, primero y más grande (Toni, 31 dic 2026); el resto, de dos en dos ---- */
+.ep-info .pbtns-big{display:grid;grid-template-columns:1fr 1fr;max-width:480px}
+.ep-info .pbtns-big .pbtn{justify-content:flex-start}
+.ep-info .pbtns-big .pbtn-youtube{grid-column:1 / -1;min-height:60px;font-size:1.1rem}
+.pbtns-big .pbtn-youtube .ic{width:28px;height:28px}
+.hero-plats .pbtns-big{grid-template-columns:1.7fr repeat(4,1fr)}
+.hero-plats .pbtns-big .pbtn-youtube{font-size:1.1rem}
+.pbtns-big .pbtn-youtube~.pbtn:last-child:nth-child(odd){grid-column:auto}
+.m-links .m-link:first-child{grid-column:1 / -1}
+@media (max-width:900px){
+  .hero-plats .pbtns-big{grid-template-columns:1fr 1fr}
+  .hero-plats .pbtns-big .pbtn-youtube{grid-column:1 / -1;min-height:60px}
+  .pbtns-big .pbtn-youtube~.pbtn:last-child:nth-child(even){grid-column:1 / -1}
+}
+@media (max-width:720px){.ep-info .pbtns-big{max-width:none}}

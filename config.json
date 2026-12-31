@@ -10,14 +10,14 @@
   "host": "Toni",
   "platforms": [
     {
-      "id": "spotify",
-      "name": "Spotify",
-      "url": "https://open.spotify.com/show/4SkJoT1uDcvz5z7GtbRD8K"
-    },
-    {
       "id": "youtube",
       "name": "YouTube",
       "url": "https://www.youtube.com/@HistoriasProfesionales"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "url": "https://open.spotify.com/show/4SkJoT1uDcvz5z7GtbRD8K"
     },
     {
       "id": "applepodcasts",
