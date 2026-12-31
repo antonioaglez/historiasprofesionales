@@ -634,13 +634,13 @@ h1,h2,h3{text-wrap:balance}
 .ep-info .pbtns-big .pbtn{justify-content:flex-start}
 .ep-info .pbtns-big .pbtn-youtube{grid-column:1 / -1;min-height:60px;font-size:1.1rem}
 .pbtns-big .pbtn-youtube .ic{width:28px;height:28px}
-.hero-plats .pbtns-big{grid-template-columns:1.7fr repeat(4,1fr)}
-.hero-plats .pbtns-big .pbtn-youtube{font-size:1.1rem}
+/* portada en ordenador: los cinco en una fila, todos iguales */
+@media (min-width:901px){.hero-plats .pbtns-big .pbtn-youtube .ic{width:22px;height:22px}}
 .pbtns-big .pbtn-youtube~.pbtn:last-child:nth-child(odd){grid-column:auto}
 .m-links .m-link:first-child{grid-column:1 / -1}
 @media (max-width:900px){
   .hero-plats .pbtns-big{grid-template-columns:1fr 1fr}
-  .hero-plats .pbtns-big .pbtn-youtube{grid-column:1 / -1;min-height:60px}
+  .hero-plats .pbtns-big .pbtn-youtube{grid-column:1 / -1;min-height:60px;font-size:1.1rem}
   .pbtns-big .pbtn-youtube~.pbtn:last-child:nth-child(even){grid-column:1 / -1}
 }
 @media (max-width:720px){.ep-info .pbtns-big{max-width:none}}
